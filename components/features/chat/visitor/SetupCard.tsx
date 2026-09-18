@@ -107,7 +107,7 @@ export default function SetupCard({
             marginBottom: "20px",
           }}
         >
-          This is a temporary live chat with Caleb.
+          This is a temporary live chat with Ruben.
           <br />
           Messages exist only while this conversation is active.
           <br />

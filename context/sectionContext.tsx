@@ -1,52 +1,29 @@
 "use client";
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { Section, SectionProp } from "./types";
+import { createContext, ReactNode, useContext } from "react";
+import { Section } from "./types";
+import { usePathname } from "next/navigation";
 
-const SectionContext = createContext<SectionProp | undefined>(undefined);
+const SectionContext = createContext<Section | undefined>(undefined);
 
 function SectionContextProvider({ children }: { children: ReactNode }) {
-  const [section, setSection] = useState<Section>("intro");
-  const isFirstRender = useRef(true);
-
-  // Once mounted, adopt whatever was saved from a previous visit
-  useEffect(() => {
-    const stored = localStorage.getItem("current-section") as Section | null;
-    if (stored) setSection(stored);
-  }, []);
-
-  // Persist whenever it changes — but skip the very first run,
-  // so we never write the default value over a real saved value
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    localStorage.setItem("current-section", section);
-  }, [section]);
+  const pathname = usePathname();
+  const section =
+    pathname === "/" ? "intro" : (pathname.replace("/", "") as Section);
 
   return (
-    <SectionContext.Provider value={{ section, setSection }}>
+    <SectionContext.Provider value={section}>
       {children}
     </SectionContext.Provider>
   );
 }
 
-function useSectionContext() {
-  const sectionContext = useContext(SectionContext);
-  if (!sectionContext) {
-    throw new Error(
-      "useSectionContext cannot be used out the Section provider.",
-    );
+function useSection() {
+  const section = useContext(SectionContext);
+  if (!section) {
+    throw new Error("useSection cannot be used out the Section provider.");
   }
 
-  return sectionContext;
+  return section;
 }
 
-export { SectionContextProvider, useSectionContext };
+export { SectionContextProvider, useSection };

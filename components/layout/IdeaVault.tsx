@@ -1,6 +1,7 @@
 "use client";
 import { ideas, statusStyles } from "@/data";
 import { useState } from "react";
+import TypeFast from "../features/TypeFast";
 
 export default function IdeaVault() {
   const [filter, setFilter] = useState<string | null>(null);
@@ -31,13 +32,14 @@ export default function IdeaVault() {
           >
             Idea Vault
           </h2>
-          <p
+          <TypeFast
             className="text-[#7A7A6A] text-sm mt-1"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            A public shelf. Including the unfinished, the paused, and the
-            abandoned.
-          </p>
+            text="A public shelf. Including the unfinished, the paused, and the
+            abandoned."
+            delay={50}
+            elementType={"p"}
+          />
         </div>
       </div>
 

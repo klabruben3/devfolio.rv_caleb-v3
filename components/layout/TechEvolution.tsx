@@ -1,6 +1,7 @@
 "use client";
 import { techs } from "@/data";
 import { useState } from "react";
+import TypeFast from "../features/TypeFast";
 
 export default function TechEvolution() {
   const [open, setOpen] = useState<string | null>(null);
@@ -29,12 +30,13 @@ export default function TechEvolution() {
           >
             Technology Evolution
           </h2>
-          <p
+          <TypeFast
             className="text-[#7A7A6A] text-sm mt-1"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            No skill bars. No percentages. Every tool has a story.
-          </p>
+            text="No skill bars. No percentages. Every tool has a story."
+            delay={50}
+            elementType={"p"}
+          />
         </div>
       </div>
 

@@ -1,11 +1,11 @@
 "use client";
 
-import { useSectionContext } from "@/context";
+import { useSection } from "@/context";
 import { useMediaType } from "@/utils/mediaQuery";
 import { AnimatePresence, motion } from "motion/react";
 
 export default function FixedContent() {
-  const { section } = useSectionContext();
+  const section = useSection();
   const mediaType = useMediaType();
   return (
     <AnimatePresence>

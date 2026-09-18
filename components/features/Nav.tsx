@@ -1,5 +1,5 @@
 "use client";
-import { type Section, usePinContext, useSectionContext } from "@/context";
+import { type Section, usePinContext, useSection } from "@/context";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Home,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useMediaType } from "@/utils/mediaQuery";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export const CURRENT_SECTION = "current-section";
 
@@ -43,12 +44,14 @@ const initialNavItems: NavItem[] = [
 ];
 
 export default function Nav() {
-  const { section, setSection } = useSectionContext();
   const mediaType = useMediaType();
   const [showMore, setShowMore] = useState(false);
   const containerNavRef = useRef<HTMLDivElement | null>(null);
   const navItemsRef = useRef(initialNavItems);
   const { pin, setPin } = usePinContext();
+
+  const section = useSection();
+  const router = useRouter();
 
   const visibleCount =
     mediaType === "phone"
@@ -100,7 +103,9 @@ export default function Nav() {
                 >
                   <button
                     onClick={() => {
-                      setSection(item.section);
+                      router.push(
+                        item.section === "intro" ? "/" : `/${item.section}`,
+                      );
                       setPin(pin + item.id);
                     }}
                     disabled={mediaType === "phone"}
@@ -181,7 +186,9 @@ export default function Nav() {
                           navItemsRef.current[0] =
                             navItemsRef.current[currentI];
                           navItemsRef.current[currentI] = temp;
-                          setSection(item.section);
+                          router.push(
+                            item.section === "intro" ? "/" : `/${item.section}`,
+                          );
                           setPin(pin + item.id);
                         }}
                         className="relative flex items-center justify-end gap-2 px-4 py-2 rounded-full text-sm transition-colors hover:text-primary cursor-pointer"

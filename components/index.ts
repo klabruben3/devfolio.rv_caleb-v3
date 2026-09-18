@@ -15,7 +15,6 @@ export { default as TechEvolution } from "./layout/TechEvolution";
 export { default as Notebook } from "./layout/Notebook";
 export { default as WorkshopTimeline } from "./layout/WorkshopTimeline";
 export { default as IdeaVault } from "./layout/IdeaVault";
-export { default as CurrentSection } from "./layout/CurrentSection";
 
 // ui
 export { default as Button } from "./ui/Button";

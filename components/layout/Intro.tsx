@@ -1,3 +1,4 @@
+import TypeFast from "../features/TypeFast";
 import SignOut from "../ui/SignOut";
 
 export default function Intro() {
@@ -6,12 +7,12 @@ export default function Intro() {
       <div className="max-w-5xl">
         <div className="mb-6 flex items-center gap-3">
           <div className="w-8 h-px bg-[#E9B44C]/60" />
-          <span
+          <TypeFast
             className="text-[10px] tracking-widest uppercase text-[#E9B44C]/80"
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
-          >
-            A developer's mind, made visible
-          </span>
+            delay={100}
+            text="A developer's mind, made visible"
+          />
         </div>
 
         <h1

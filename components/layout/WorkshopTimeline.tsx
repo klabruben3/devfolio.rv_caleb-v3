@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { timelineNodes, typeStyles } from "@/data";
+import TypeFast from "../features/TypeFast";
 
 /*
  * Produces a stable "random-looking" rotation from
@@ -93,7 +94,7 @@ export default function WorkshopTimeline() {
             Workshop Timeline
           </h2>
 
-          <p
+          <TypeFast
             className="
               text-[#7A7A6A]
               text-sm
@@ -102,10 +103,11 @@ export default function WorkshopTimeline() {
             style={{
               fontFamily: "'Plus Jakarta Sans', sans-serif",
             }}
-          >
-            A timeline of experiments, projects and ideas that shaped how I
-            build.
-          </p>
+            elementType={"p"}
+            delay={50}
+            text="A timeline of experiments, projects and ideas that shaped how I
+            build."
+          />
         </div>
       </div>
 
@@ -227,13 +229,10 @@ export default function WorkshopTimeline() {
 
                       {/* Description */}
                       <p
-                        className="
-                              text-[#7A7A6A]
-                              text-xs
-                              leading-relaxed
-                            "
+                        className="text-[#F0EDE6]/55 text-sm leading-relaxed"
                         style={{
                           fontFamily: "'Plus Jakarta Sans', sans-serif",
+                          fontStyle: "italic",
                         }}
                       >
                         {item.desc}

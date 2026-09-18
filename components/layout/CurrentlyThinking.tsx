@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { thinkingCards, typeStyles } from "@/data";
+import TypeFast from "../features/TypeFast";
 
 export default function CurrentlyThinking() {
   const [active, setActive] = useState<number | null>(null);
@@ -29,13 +30,14 @@ export default function CurrentlyThinking() {
           >
             Currently Thinking
           </h2>
-          <p
+          <TypeFast
             className="text-[#7A7A6A] text-sm mt-1"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            A live status feed. Some of these become projects. Some remain
-            unresolved.
-          </p>
+            text="A live status feed. Some of these become projects. Some remain
+            unresolved."
+            delay={50}
+            elementType={"p"}
+          />
         </div>
       </div>
 

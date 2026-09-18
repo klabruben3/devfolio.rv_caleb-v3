@@ -44,7 +44,7 @@ export default function VisitorChat({ onClose }: VisitorChatProp) {
                 fontWeight: 500,
               }}
             >
-               {isOnline ? "Chatting with Caleb" : "Try leaving a message..."}
+              {isOnline ? "Chatting with Ruben" : "Try leaving a message..."}
             </div>
             <div
               style={{

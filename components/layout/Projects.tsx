@@ -2,6 +2,7 @@
 
 import { projects, statusStyles } from "@/data";
 import { useState } from "react";
+import TypeFast from "../features/TypeFast";
 
 export default function Projects() {
   const [active, setActive] = useState<string>(projects[0].id);
@@ -35,13 +36,14 @@ export default function Projects() {
             Projects
           </h2>
 
-          <p
+          <TypeFast
             className="text-[#7A7A6A] text-sm mt-1"
             style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Case studies, not cards. Every project is a question that needed
-            answering.
-          </p>
+            text="Case studies, not cards. Every project is a question that needed
+            answering."
+            elementType={"p"}
+            delay={50}
+          />
         </div>
       </div>
 
