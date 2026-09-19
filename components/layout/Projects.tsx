@@ -1,13 +1,22 @@
 "use client";
 
 import { projects, statusStyles } from "@/data";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TypeFast from "../features/TypeFast";
+import { X } from "lucide-react";
+import { motion } from "motion/react";
 
 export default function Projects() {
   const [active, setActive] = useState<string>(projects[0].id);
+  const [showPreview, setShowPreview] = useState(false);
 
   const project = projects.find((p) => p.id === active)!;
+
+  useEffect(() => {
+    if (!showPreview) return;
+    setShowPreview(false);
+    return setShowPreview(false);
+  }, [active]);
 
   return (
     <section id="projects" className="px-4 lg:px-8">
@@ -183,17 +192,44 @@ export default function Projects() {
         {/* Selected project */}
         <div
           className="
+            relative
             flex-1
             min-w-0
             border
             border-[rgba(240,237,230,0.1)]
-            bg-[#131310]
           "
-          style={{ transform: "rotate(0.2deg)" }}
+          style={{
+            transform: "rotate(0.2deg)",
+            backgroundColor: showPreview ? "rgba(19,19,16,0.5)" : "#131310",
+          }}
         >
-          {/* Project header */}
-          <div
-            className="
+          {showPreview && project.previewUrl ? (
+            <>
+              <div className="absolute top-0 left-0 bg-[#131310]/50 w-full py-4 pr-4 flex justify-end border-b-2 z-10">
+                <button
+                  onClick={() => setShowPreview(false)}
+                  className="ml-auto cursor-pointer"
+                >
+                  <X
+                    size={16}
+                    className="text-white group-hover:text-white/75 group-active:text-white/75 transition-[color] duration-200"
+                  />
+                </button>
+              </div>
+              <motion.img
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1 }}
+                src={project.previewUrl}
+                alt={`${project.name} preview`}
+                className="h-auto sm:max-h-120 mx-auto border-x-2"
+              />
+            </>
+          ) : (
+            <>
+              {/* Project header */}
+              <div
+                className="
               border-b
               border-[rgba(240,237,230,0.08)]
               px-6
@@ -206,10 +242,10 @@ export default function Projects() {
               sm:justify-between
               gap-4
             "
-          >
-            <div className="min-w-0">
-              <div
-                className="
+              >
+                <div className="min-w-0">
+                  <div
+                    className="
                   flex
                   flex-wrap
                   items-center
@@ -221,32 +257,32 @@ export default function Projects() {
                   text-[#7A7A6A]
                   mb-2
                 "
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
-              >
-                <span className="text-[#E9B44C]/70">{project.kind}</span>
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    <span className="text-[#E9B44C]/70">{project.kind}</span>
 
-                <span className="text-[#7A7A6A]/30">/</span>
+                    <span className="text-[#7A7A6A]/30">/</span>
 
-                <span>{project.year}</span>
-              </div>
+                    <span>{project.year}</span>
+                  </div>
 
-              <h3
-                className="text-[#F0EDE6] text-2xl"
-                style={{ fontFamily: "'DM Serif Display', serif" }}
-              >
-                {project.name}
-              </h3>
+                  <h3
+                    className="text-[#F0EDE6] text-2xl"
+                    style={{ fontFamily: "'DM Serif Display', serif" }}
+                  >
+                    {project.name}
+                  </h3>
 
-              <p
-                className="text-[#7A7A6A] text-sm mt-0.5 max-w-2xl"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                {project.tagline}
-              </p>
-            </div>
+                  <p
+                    className="text-[#7A7A6A] text-sm mt-0.5 max-w-2xl"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    {project.tagline}
+                  </p>
+                </div>
 
-            <span
-              className={`
+                <span
+                  className={`
                 text-[9px]
                 tracking-widest
                 uppercase
@@ -258,91 +294,91 @@ export default function Projects() {
                 ${statusStyles[project.status] || "text-[#7A7A6A]"}
                 border-current/20
               `}
-              style={{ fontFamily: "'JetBrains Mono', monospace" }}
-            >
-              {project.status}
-            </span>
-          </div>
+                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                >
+                  {project.status}
+                </span>
+              </div>
 
-          {/* Case study */}
-          <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              {
-                label: "The Problem",
-                content: project.problem,
-              },
-              {
-                label: "Why It Exists",
-                content: project.motivation,
-              },
-              {
-                label: "What I Learned",
-                content: project.lesson,
-              },
-              {
-                label: "Future Possibilities",
-                content: project.future,
-              },
-            ].map(({ label, content }) => (
-              <div key={label}>
-                <p
-                  className="
+              {/* Case study */}
+              <div className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    label: "The Problem",
+                    content: project.problem,
+                  },
+                  {
+                    label: "Why It Exists",
+                    content: project.motivation,
+                  },
+                  {
+                    label: "What I Learned",
+                    content: project.lesson,
+                  },
+                  {
+                    label: "Future Possibilities",
+                    content: project.future,
+                  },
+                ].map(({ label, content }) => (
+                  <div key={label}>
+                    <p
+                      className="
           text-[#E9B44C]/70
           text-[10px]
           tracking-widest
           uppercase
           mb-2
         "
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  {label}
-                </p>
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      {label}
+                    </p>
 
-                <p
-                  className="text-[#F0EDE6]/75 text-sm leading-relaxed"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  {content}
-                </p>
-              </div>
-            ))}
+                    <p
+                      className="text-[#F0EDE6]/75 text-sm leading-relaxed"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      {content}
+                    </p>
+                  </div>
+                ))}
 
-            {project.reasonToAbandon && (
-              <div
-                className="
+                {project.reasonToAbandon && (
+                  <div
+                    className="
         md:col-span-2
         border-t
         border-[rgba(240,237,230,0.08)]
         pt-6
       "
-              >
-                <p
-                  className="
+                  >
+                    <p
+                      className="
           text-[#E9B44C]/70
           text-[10px]
           tracking-widest
           uppercase
           mb-2
         "
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  Why I Abandoned It
-                </p>
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      Why I Abandoned It
+                    </p>
 
-                <p
-                  className="text-[#F0EDE6]/75 text-sm leading-relaxed max-w-4xl"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  {project.reasonToAbandon}
-                </p>
+                    <p
+                      className="text-[#F0EDE6]/75 text-sm leading-relaxed max-w-4xl"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      {project.reasonToAbandon}
+                    </p>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
 
-          {/* Public links */}
-          {(project.repoUrl || project.liveUrl) && (
-            <div
-              className="
+              {/* Public links */}
+              {(project.repoUrl || project.liveUrl) && (
+                <div
+                  className="
                 border-t
                 border-[rgba(240,237,230,0.08)]
                 px-6
@@ -353,26 +389,26 @@ export default function Projects() {
                 items-center
                 gap-3
               "
-            >
-              <span
-                className="
+                >
+                  <span
+                    className="
                   text-[9px]
                   tracking-widest
                   uppercase
                   text-[#7A7A6A]/60
                   mr-1
                 "
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
-              >
-                Open
-              </span>
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    Open
+                  </span>
 
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="
                     text-[10px]
                     tracking-widest
                     uppercase
@@ -385,18 +421,18 @@ export default function Projects() {
                     hover:border-[rgba(240,237,230,0.28)]
                     transition-colors
                   "
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  Repository ↗
-                </a>
-              )}
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      Repository ↗
+                    </a>
+                  )}
 
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="
                     text-[10px]
                     tracking-widest
                     uppercase
@@ -410,17 +446,43 @@ export default function Projects() {
                     bg-[#E9B44C]/3
                     transition-colors
                   "
-                  style={{ fontFamily: "'JetBrains Mono', monospace" }}
-                >
-                  Live ↗
-                </a>
-              )}
-            </div>
-          )}
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      Live ↗
+                    </a>
+                  )}
 
-          {/* Technologies */}
-          <div
-            className="
+                  {project.previewUrl && (
+                    <button
+                      onClick={() => {
+                        setShowPreview(true);
+                      }}
+                      className="
+                    text-[10px]
+                    tracking-widest
+                    uppercase
+                    px-3
+                    py-1.5
+                    border
+                    border-[#E9B44C]/25
+                    text-[#E9B44C]/80
+                    hover:text-[#E9B44C]
+                    hover:border-[#E9B44C]/50
+                    bg-[#E9B44C]/3
+                    transition-colors
+                    cursor-pointer
+                  "
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      Preview
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Technologies */}
+              <div
+                className="
               border-t
               border-[rgba(240,237,230,0.08)]
               px-6
@@ -430,11 +492,11 @@ export default function Projects() {
               flex-wrap
               gap-2
             "
-          >
-            {project.tech.map((technology) => (
-              <span
-                key={technology}
-                className="
+              >
+                {project.tech.map((technology) => (
+                  <span
+                    key={technology}
+                    className="
                   text-[10px]
                   px-2
                   py-1
@@ -442,12 +504,14 @@ export default function Projects() {
                   border-[rgba(240,237,230,0.1)]
                   text-[#7A7A6A]
                 "
-                style={{ fontFamily: "'JetBrains Mono', monospace" }}
-              >
-                {technology}
-              </span>
-            ))}
-          </div>
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>

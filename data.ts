@@ -520,6 +520,8 @@ const projects = [
     status: "Completed",
     year: "2025",
     kind: "Game",
+    previewUrl:
+      "https://pub-e0e2a034e8f444d6a0eaf223917c7e25.r2.dev/images/2026-09-19%2005-45-59.gif",
     repoUrl: "https://github.com/klabruben3/Pixel-Kombat",
     liveUrl:
       "https://pub-e0e2a034e8f444d6a0eaf223917c7e25.r2.dev/apps/pixel-kombat.zip",
