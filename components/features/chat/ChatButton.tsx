@@ -1,6 +1,6 @@
 "use client";
 
-import { type ComponentType, type Dispatch, type SetStateAction } from "react";
+import { useEffect, type ComponentType, type Dispatch, type SetStateAction } from "react";
 import {
   MessageSquareDashed,
   MessageSquareDashedIcon,
@@ -8,7 +8,7 @@ import {
   MessageSquarePlus,
   MessageSquareText,
 } from "lucide-react";
-import { useVisitorContext } from "@/context";
+import { useAuthContext, useVisitorContext } from "@/context";
 import { supabase } from "@/lib/supabase/client";
 
 interface ChatButtonProps {
@@ -67,10 +67,12 @@ interface ChatLayoutProps {
 
 function ChatLayout({ Icon, variant, action: setShowChat, read }: ChatLayoutProps) {
   const { chatId,visitorRead } = useVisitorContext();
+  const {isAuth}=useAuthContext();
+  useEffect(() => {const open=()=>setShowChat(true);window.addEventListener('devfolio:message-ruben',open);if(location.hash==='#inbox'&&isAuth)open();return()=>window.removeEventListener('devfolio:message-ruben',open);},[setShowChat,isAuth]);
   const styles = {
     online: {
       icon: "text-accent",
-      label: "Start a conversation",
+      label: "Message Ruben",
       statusDot: "bg-accent",
       ring: "bg-accent/20",
       hover:
@@ -79,7 +81,7 @@ function ChatLayout({ Icon, variant, action: setShowChat, read }: ChatLayoutProp
 
     offline: {
       icon: "text-muted-foreground",
-      label: "Chat currently unavailable",
+      label: "Message Ruben",
       statusDot: "bg-muted-foreground/50",
       ring: "",
       hover:

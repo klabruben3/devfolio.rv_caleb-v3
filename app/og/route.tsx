@@ -1,15 +1,13 @@
 import { ImageResponse } from "next/og";
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
-export const alt = "Ruben Caleb Portfolio";
-
-export const size = {
+const size = {
   width: 1200,
   height: 630,
 };
-
-export const contentType = "image/png";
 
 function Home({ iconUrl }: { iconUrl: string }) {
   return (
@@ -109,7 +107,7 @@ function Home({ iconUrl }: { iconUrl: string }) {
                 letterSpacing: -3,
               }}
             >
-              Crafting thoughtful digital products
+              Ruben Caleb
             </div>
 
             <div
@@ -118,7 +116,7 @@ function Home({ iconUrl }: { iconUrl: string }) {
                 color: "#7a7a6a",
               }}
             >
-              Full Stack Developer • Next.js • TypeScript
+              Founder & CEO of Null Origin · Full-stack software engineer
             </div>
           </div>
 
@@ -143,7 +141,7 @@ function Home({ iconUrl }: { iconUrl: string }) {
             </div>
 
             <div style={{ fontSize: 15, color: "#7a7a6a" }}>
-              devfolio_rv-caleb
+              klab.nullorigin.tech
             </div>
           </div>
         </div>
@@ -184,5 +182,6 @@ function Home({ iconUrl }: { iconUrl: string }) {
 }
 
 export async function GET() {
-  return new ImageResponse(<Home iconUrl={"https://devfolio-rv-caleb-v3.vercel.app/og"} />, size);
+  const icon=await readFile(path.join(process.cwd(),'public','icon.png'));
+  return new ImageResponse(<Home iconUrl={'data:image/png;base64,'+icon.toString('base64')} />, size);
 }

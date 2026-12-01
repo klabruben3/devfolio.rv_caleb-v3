@@ -17,6 +17,8 @@ export default function ChatMessageScreen() {
   const [showContactInfo, setShowContactInfo] = useState(false);
   const [showUpdateCard, setShowUpdateCard] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [sendError,setSendError]=useState("");
+  const requestId=useRef<string|null>(null);
   const { isOnline, isAuth } = useAuthContext();
 
   // admin messages
@@ -42,6 +44,7 @@ export default function ChatMessageScreen() {
     chatId,
     visitorName,
     messages: visitorMessages,
+    initialize: refreshVisitor,
   } = useVisitorContext();
   //
 
@@ -50,19 +53,12 @@ export default function ChatMessageScreen() {
 
   const messages: Message[] = chatId ? visitorMessages : adimMessages;
   const handleSend = async () => {
-    if (draft.trim()) {
-      setIsSending(true);
-
-      send({
-        chat_id: chatId ? chatId : currChatId,
-        from: chatId ? "visitor" : "admin",
-        sender: chatId ? visitorName : "Ruben",
-        text: draft,
-      });
-
-      setIsSending(false);
-      setDraft("");
-    }
+    if(!draft.trim()||isSending)return;
+    setIsSending(true);setSendError("");
+    requestId.current ||= crypto.randomUUID();
+    const result=await send({id:requestId.current,chat_id:chatId||currChatId,from:chatId?'visitor':'admin',sender:chatId?visitorName:'Ruben',text:draft});
+    setIsSending(false);
+    if(result.saved){setDraft("");requestId.current=null;if(chatId)await refreshVisitor();else await initialize();}else setSendError('Your message was not confirmed. Your draft is still here; try again.');
   };
 
   const handleUserDetails = () => {
@@ -74,7 +70,7 @@ export default function ChatMessageScreen() {
   };
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? "auto" : "smooth" });
     textAreaRef.current?.focus();
   }, [messages]);
 
@@ -94,7 +90,7 @@ export default function ChatMessageScreen() {
           filter: `chat_id=eq.${currChatId}`,
         },
         (payload) => {
-          setAdminMessages((prev) => [...prev, payload.new as Message]);
+          setAdminMessages((prev) => prev.some(m=>m.id===payload.new.id)?prev:[...prev, payload.new as Message]);
         },
       )
       .subscribe();
@@ -160,7 +156,7 @@ export default function ChatMessageScreen() {
 
             {isOnline && (
               <span className="text-[#7ca982]">
-                Average response under 5 minutes...
+                Ruben is available for conversation.
               </span>
             )}
           </p>
@@ -180,15 +176,20 @@ export default function ChatMessageScreen() {
           flexShrink: 0,
         }}
       >
+        {!isAuth && <p id="message-privacy" className="mb-2 text-xs leading-relaxed text-[#F0EDE6]/70">Messages may be forwarded by email to Ruben. Replies stay in Devfolio. Don’t include passwords or sensitive records.</p>}
+        {sendError&&<p role="alert" className="mb-2 text-xs text-[#F0EDE6]">{sendError}</p>}
         <div className="flex gap-2 items-end">
           <textarea
             ref={textAreaRef}
             id="message"
             aria-label="Message"
+            aria-describedby="message-privacy"
+            maxLength={4000}
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            disabled={isSending}
+            onChange={(e) => {setDraft(e.target.value);requestId.current=null;}}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 handleSend();
               }
@@ -208,7 +209,8 @@ export default function ChatMessageScreen() {
           />
           <button
             onClick={handleSend}
-            disabled={!draft.trim() && !isSending}
+            aria-label="Send message"
+            disabled={!draft.trim() || isSending}
             className="flex-shrink-0 p-2.5 transition-opacity hover:opacity-80"
             style={{
               background: draft.trim() || isSending ? "#e9b44c" : "#2a2a20",

@@ -106,7 +106,7 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
           const isConcern = payload.new.chat_id === chatId;
           if (!isConcern) return;
 
-          setMessages((prev) => [...prev, payload.new as Message]);
+          setMessages((prev) => prev.some(m=>m.id===payload.new.id)?prev:[...prev, payload.new as Message]);
         },
       )
       .subscribe();

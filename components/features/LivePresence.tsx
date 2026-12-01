@@ -232,7 +232,7 @@ export default function LivePresence() {
                   <span className="inline-block -rotate-32 text-lg">🤞</span>
                   <br />
                   <br />
-                  Average response under 5 minutes.{" "}
+                  Available for conversation.{" "}
                   <span className="inline-block text-[#7CA982]">
                     Open for conversation.
                   </span>
@@ -241,7 +241,7 @@ export default function LivePresence() {
                 <>
                   Left a message?
                   <br />
-                  Responses typically come later the same day.
+                  Leave a message; replies stay in Devfolio.
                 </>
               )}
             </p>

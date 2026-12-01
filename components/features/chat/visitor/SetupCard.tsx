@@ -107,11 +107,11 @@ export default function SetupCard({
             marginBottom: "20px",
           }}
         >
-          This is a temporary live chat with Ruben.
+          This conversation is saved in Devfolio.
           <br />
-          Messages exist only while this conversation is active.
+          Messages may be forwarded by email to Ruben. Replies stay here.
           <br />
-          Leaving or disconnecting may end the session.
+          Keep this browser session to return, and avoid sensitive information.
         </div>
 
         {/* Caveat note */}
@@ -188,12 +188,12 @@ export default function SetupCard({
             id="policy"
             checked={agreed}
             onChange={() => setAgreed(!agreed)}
-            className="hidden"
+            className="peer sr-only"
           />
 
           {/* Custom visual checkbox */}
           <div
-            className="mt-0.5 w-4 h-4 shrink-0 flex items-center justify-center transition-colors"
+            className="mt-0.5 w-4 h-4 shrink-0 flex items-center justify-center transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#e9b44c]"
             style={{
               border: `1px solid ${agreed ? "#e9b44c" : "rgba(240,237,230,0.15)"}`,
               background: agreed ? "#e9b44c" : "transparent",

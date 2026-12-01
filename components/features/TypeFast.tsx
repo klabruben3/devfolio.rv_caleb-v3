@@ -24,6 +24,7 @@ export default function TypeFast({
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){wrapper.textContent=text;queueMicrotask(()=>setIsTyping?.(false));return;}
 
     wrapper.textContent = "";
     let cancelled = false;
@@ -47,7 +48,7 @@ export default function TypeFast({
       cancelled = true;
       if (setIsTyping) setIsTyping(true);
     };
-  }, [text]);
+  }, [text,delay,setIsTyping]);
 
   return (
     <Element className={className} style={style} ref={wrapperRef}>

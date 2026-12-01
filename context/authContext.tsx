@@ -28,6 +28,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { chatId } = useVisitorContext();
 
   const isAuth = !!user;
+  useEffect(()=>{if(!user)return;let stopped=false;const heartbeat=async()=>{const {data:{session}}=await supabase.auth.getSession();if(stopped||!session)return;await fetch('/api/notifications/presence',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({online:isOnline&&document.visibilityState==='visible'})}).catch(()=>{});};void heartbeat();const timer=setInterval(heartbeat,30000);document.addEventListener('visibilitychange',heartbeat);return()=>{stopped=true;clearInterval(timer);document.removeEventListener('visibilitychange',heartbeat);};},[user,isOnline]);
 
   const initialize = async () => {
     // Load current admin presence (runs for everyone)

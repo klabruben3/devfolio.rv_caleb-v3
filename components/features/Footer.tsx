@@ -57,7 +57,7 @@ export default function Footer() {
             className="text-[#7A7A6A] text-xs mt-1"
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
           >
-            Last updated: September 2026 · Workshop open since 2022
+            Full-stack software engineering · Founder & CEO of Null Origin
           </p>
 
           <div className="mt-3 lg:mt-auto flex flex-wrap gap-x-5 gap-y-3">
@@ -92,6 +92,7 @@ export default function Footer() {
           </div>
         </div>
 
+        <p className="text-sm text-[#F0EDE6]/70"><a href="https://nullorigin.tech/company" className="underline">Null Origin company profile</a> · <a href="https://nullorigin.tech/contact" className="underline">Company and service enquiries</a></p>
         {/* CVs */}
         <div className="lg:min-w-77.5">
           <p
