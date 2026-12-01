@@ -76,7 +76,7 @@ export default function Notebook() {
                   fontStyle: "italic",
                 }}
               >
-                "{t.text}"
+                &ldquo;{t.text}&rdquo;
               </p>
             </div>
           );

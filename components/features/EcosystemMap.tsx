@@ -698,10 +698,7 @@ export default function EcosystemMap() {
         );
       }
     };
-  }, [
-    surface.width,
-    surface.height,
-  ]);
+  }, [surface]);
 
   /*
    * =========================
@@ -891,8 +888,6 @@ export default function EcosystemMap() {
              * takes control afterwards.
              */
             const na =
-              livePositionsRef
-                .current[a] ??
               {
                 x:
                   (nodeMap[a].x /
@@ -906,8 +901,6 @@ export default function EcosystemMap() {
               };
 
             const nb =
-              livePositionsRef
-                .current[b] ??
               {
                 x:
                   (nodeMap[b].x /
@@ -990,10 +983,7 @@ export default function EcosystemMap() {
               isFocused;
 
             const position =
-              livePositionsRef
-                .current[
-                node.id
-              ] ?? {
+              {
                 x:
                   (node.x /
                     BASE_WIDTH) *

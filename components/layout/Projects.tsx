@@ -1,7 +1,7 @@
 "use client";
 
 import { projects, statusStyles } from "@/data";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TypeFast from "../features/TypeFast";
 import { X } from "lucide-react";
 import { motion } from "motion/react";
@@ -12,11 +12,10 @@ export default function Projects() {
 
   const project = projects.find((p) => p.id === active)!;
 
-  useEffect(() => {
-    if (!showPreview) return;
+  const selectProject = (id: string) => {
+    setActive(id);
     setShowPreview(false);
-    return setShowPreview(false);
-  }, [active]);
+  };
 
   return (
     <section id="projects" className="px-4 lg:px-8">
@@ -70,7 +69,7 @@ export default function Projects() {
           <select
             id="project-selector"
             value={active}
-            onChange={(event) => setActive(event.target.value)}
+            onChange={(event) => selectProject(event.target.value)}
             className="
               w-full
               appearance-none
@@ -144,7 +143,7 @@ export default function Projects() {
           {projects.map((p, i) => (
             <button
               key={p.id}
-              onClick={() => setActive(p.id)}
+              onClick={() => selectProject(p.id)}
               className={`
                 text-left
                 px-4

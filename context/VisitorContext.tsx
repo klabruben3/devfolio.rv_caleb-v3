@@ -69,7 +69,10 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    initialize();
+    // Wait for the existing browser session to finish restoring before loading private rows.
+    let active = true;
+    void supabase.auth.getSession().then(() => { if (active) void initialize(); });
+    return () => { active = false; };
   }, [initialize]);
 
   useEffect(() => {

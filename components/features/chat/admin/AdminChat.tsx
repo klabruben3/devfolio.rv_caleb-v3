@@ -1,6 +1,6 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { ArrowLeftIcon, Radio, X } from "lucide-react";
 import Chats from "./Chats";
 import ChatMessageScreen from "../ChatMessageScreen";
@@ -13,7 +13,6 @@ interface AdminChatProp {
 }
 
 export default function AdminChat({ action: setShowConsole }: AdminChatProp) {
-  const [hasChats, setHasChat] = useState(false);
   const [showChat, setShowChat] = useState(false);
   const { isOnline, chats } = useAuthContext();
 
@@ -21,11 +20,7 @@ export default function AdminChat({ action: setShowConsole }: AdminChatProp) {
     setOnlineStatus(!isOnline);
   };
 
-  useEffect(() => {
-    if(!chats) return;
-    const chatCount = chats.length
-    setHasChat(chatCount > 0 ? true : false);
-  }, [chats]);
+  const hasChats = Boolean(chats?.length);
 
   return (
     <div
@@ -54,7 +49,7 @@ export default function AdminChat({ action: setShowConsole }: AdminChatProp) {
             marginBottom: "6px",
           }}
         >
-          // live desk
+          {'// live desk'}
         </div>
         <div className="flex items-center justify-between">
           <h2
@@ -69,6 +64,7 @@ export default function AdminChat({ action: setShowConsole }: AdminChatProp) {
           <div className="flex gap-3">
             {showChat && (
               <button
+                aria-label="Back to conversations"
                 onClick={() => setShowChat(false)}
                 className="opacity-40 hover:opacity-70 transition-opacity"
                 style={{
@@ -82,6 +78,7 @@ export default function AdminChat({ action: setShowConsole }: AdminChatProp) {
             )}
 
             <button
+              aria-label="Close inbox"
               onClick={() => setShowConsole(false)}
               className="opacity-40 hover:opacity-70 transition-opacity"
               style={{ background: "none", border: "none", cursor: "pointer" }}

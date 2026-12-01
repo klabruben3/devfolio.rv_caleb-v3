@@ -37,7 +37,7 @@ export default function ConnectionStatus() {
             <WifiOff className="w-4 h-4 text-destructive" />
 
             <span className="text-sm">
-              You're offline. Some content may be unavailable.
+              You’re offline. Some content may be unavailable.
             </span>
           </div>
         </motion.div>

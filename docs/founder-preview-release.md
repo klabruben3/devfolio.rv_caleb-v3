@@ -1,7 +1,10 @@
 # Founder and KLAB preview — 1 December 2026
 
-This branch is a review candidate. No hosted database, DNS, alias, redirect,
-Search Console record, production variable or real email was changed.
+This branch remains a review candidate. Following the initial review, the
+director approved privacy-only database hardening; migration
+`20261201160518_devfolio_private_chat_access` is applied and verified. See
+`privacy-hardening-verification.md`. No DNS, alias, redirect, Search Console,
+production variable or real email was changed.
 
 ## Baseline and destination
 
@@ -25,7 +28,7 @@ write to the live backend. Start it on a local port with `next start`.
 Focused checks:
 
 ```
-node --experimental-strip-types --test tests/chat-notifications.test.mjs tests/notification-routes.test.mjs tests/domain-routing.test.mjs
+node --experimental-strip-types --test tests/chat-notifications.test.mjs tests/notification-routes.test.mjs tests/domain-routing.test.mjs tests/privacy-rollout.test.mjs
 ```
 
 The SQL tests need `@electric-sql/pglite@0.6.1` in the sibling
@@ -35,14 +38,15 @@ the dummy backend; they do not prove a live login or real delivery.
 
 ## Database safety and email configuration
 
-Metadata inspection found existing broad chat/visitor read policies. Do not
-release the new notification functionality until the reviewed privacy changes
-are approved and verified against the hosted project. No private message rows
-were inspected. Existing single-owner sign-in, including the PIN function,
-must remain in place.
+The approved privacy guards are now verified against the hosted project. The
+existing single owner, PIN sign-in and guest conversation model are preserved.
+No private message rows were inspected. Notification activation and real email
+remain unapproved and disabled; browser sign-in acceptance is still separate.
 
-`supabase/proposed/offline-notifications.sql` and `privacy-hardening.sql` are
-proposals, not applied migrations. Apply only after explicit live-database
+`supabase/proposed/offline-notifications.sql` remains an unapplied proposal.
+The privacy bootstrap/guards/verification are already installed: do not reapply
+them. The following original rollout sequence is retained for context; consult
+the approved follow-up before any further live-database change. Apply notification changes only after explicit live-database
 approval, together in a reviewed transaction: install notification proposal,
 set its singleton owner to the **existing** owner, run privacy hardening, and
 leave `settings.enabled=false`. Its preflight rejects an owner that does not

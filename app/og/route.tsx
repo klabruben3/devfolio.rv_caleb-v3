@@ -165,6 +165,7 @@ function Home({ iconUrl }: { iconUrl: string }) {
               borderRadius: 23
             }}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders a local data URI outside the browser. */}
             <img
               src={iconUrl}
               width={350}

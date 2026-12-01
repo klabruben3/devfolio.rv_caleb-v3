@@ -1,0 +1,151 @@
+[
+  {
+    "cmd": "ALL",
+    "qual": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "chats",
+    "permissive": "PERMISSIVE",
+    "policyname": "admin full access on chats",
+    "schemaname": "public",
+    "with_check": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "true",
+    "roles": [
+      "public"
+    ],
+    "tablename": "chats",
+    "permissive": "PERMISSIVE",
+    "policyname": "anyone can read chats",
+    "schemaname": "public"
+  },
+  {
+    "cmd": "INSERT",
+    "roles": [
+      "public"
+    ],
+    "tablename": "chats",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can insert chat",
+    "schemaname": "public",
+    "with_check": "true"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "(auth.uid() IN ( SELECT visitors.auth_id\n   FROM visitors\n  WHERE (visitors.chat_id = chats.id)))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "chats",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can update own chat",
+    "schemaname": "public",
+    "with_check": "(auth.uid() IN ( SELECT visitors.auth_id\n   FROM visitors\n  WHERE (visitors.chat_id = chats.id)))"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "messages",
+    "permissive": "PERMISSIVE",
+    "policyname": "admin full access on messages",
+    "schemaname": "public",
+    "with_check": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))"
+  },
+  {
+    "cmd": "INSERT",
+    "roles": [
+      "public"
+    ],
+    "tablename": "messages",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can insert own messages",
+    "schemaname": "public",
+    "with_check": "(auth.uid() IN ( SELECT visitors.auth_id\n   FROM visitors\n  WHERE (visitors.chat_id = messages.chat_id)))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(auth.uid() IN ( SELECT visitors.auth_id\n   FROM visitors\n  WHERE (visitors.chat_id = messages.chat_id)))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "messages",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can read own messages",
+    "schemaname": "public"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "presence",
+    "permissive": "PERMISSIVE",
+    "policyname": "Admin can update",
+    "schemaname": "public",
+    "with_check": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "true",
+    "roles": [
+      "public"
+    ],
+    "tablename": "presence",
+    "permissive": "PERMISSIVE",
+    "policyname": "Enable read access for all users",
+    "schemaname": "public"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))",
+    "roles": [
+      "public"
+    ],
+    "tablename": "visitors",
+    "permissive": "PERMISSIVE",
+    "policyname": "admin full access on visitors",
+    "schemaname": "public",
+    "with_check": "((auth.role() = 'authenticated'::text) AND (auth.uid() = '11111111-1111-4111-8111-111111111111'::uuid))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "true",
+    "roles": [
+      "public"
+    ],
+    "tablename": "visitors",
+    "permissive": "PERMISSIVE",
+    "policyname": "anyone can read visitors",
+    "schemaname": "public"
+  },
+  {
+    "cmd": "INSERT",
+    "roles": [
+      "public"
+    ],
+    "tablename": "visitors",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can insert own row",
+    "schemaname": "public",
+    "with_check": "true"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "(auth.uid() = auth_id)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "visitors",
+    "permissive": "PERMISSIVE",
+    "policyname": "visitors can update own row",
+    "schemaname": "public",
+    "with_check": "(auth.uid() = auth_id)"
+  }
+]

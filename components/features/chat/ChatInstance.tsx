@@ -24,9 +24,7 @@ export default function ChatInstance() {
     isAuthRef.current = isAuth;
   }, [isAuth]);
 
-  useEffect(() => {
-    if (chatId) setScreen("active");
-  }, [chatId]);
+  // Existing restored conversations are active without copying context into state.
   
   useEffect(() => {
     window.addEventListener("beforeunload", handleUnload);
@@ -53,7 +51,7 @@ export default function ChatInstance() {
           <VisitorConsole
             setShowConsole={setShowConsole}
             setScreen={setScreen}
-            screen={screen}
+            screen={chatId ? "active" : screen}
           />
         )
       ) : (

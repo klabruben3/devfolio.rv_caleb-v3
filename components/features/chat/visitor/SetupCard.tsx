@@ -81,7 +81,7 @@ export default function SetupCard({
             marginBottom: "14px",
           }}
         >
-          // temporary connection
+          {'// temporary connection'}
         </div>
 
         {/* Heading */}

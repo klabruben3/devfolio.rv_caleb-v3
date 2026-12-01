@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import { relativeTime } from "@/components/features/chat/actions";
@@ -30,7 +30,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isAuth = !!user;
   useEffect(()=>{if(!user)return;let stopped=false;const heartbeat=async()=>{const {data:{session}}=await supabase.auth.getSession();if(stopped||!session)return;await fetch('/api/notifications/presence',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({online:isOnline&&document.visibilityState==='visible'})}).catch(()=>{});};void heartbeat();const timer=setInterval(heartbeat,30000);document.addEventListener('visibilitychange',heartbeat);return()=>{stopped=true;clearInterval(timer);document.removeEventListener('visibilitychange',heartbeat);};},[user,isOnline]);
 
-  const initialize = async () => {
+  const initialize = useCallback(async () => {
     // Load current admin presence (runs for everyone)
     const { data: presence } = await supabase
       .from("presence")
@@ -67,10 +67,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     setChats(chats);
-  };
+  }, []);
 
   useEffect(() => {
-    initialize();
+    let active = true;
+    void supabase.auth.getSession().then(() => { if (active) void initialize(); });
 
     // Auth state changes
     const {
@@ -142,7 +143,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .subscribe();
 
       return () => {
-        subscription.unsubscribe();
+        active = false;
+      subscription.unsubscribe();
         supabase.removeChannel(presenceChannel);
         supabase.removeChannel(chatUpdatesChannel);
         supabase.removeChannel(chatInsertsChannel);
@@ -150,10 +152,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     return () => {
+      active = false;
       subscription.unsubscribe();
       supabase.removeChannel(presenceChannel);
     };
-  }, [chatId]);
+  }, [chatId, initialize]);
 
   return (
     <AuthContext.Provider

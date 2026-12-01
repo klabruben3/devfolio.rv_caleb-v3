@@ -3,8 +3,8 @@
 create schema if not exists devfolio_private;
 revoke all on schema devfolio_private from public,anon,authenticated;
 grant usage on schema devfolio_private to service_role;
-create table devfolio_private.settings(singleton boolean primary key default true check(singleton),enabled boolean not null default false,owner_id uuid,enabled_at timestamptz);
-insert into devfolio_private.settings(singleton)values(true);
+create table if not exists devfolio_private.settings(singleton boolean primary key default true check(singleton),enabled boolean not null default false,owner_id uuid,enabled_at timestamptz);
+insert into devfolio_private.settings(singleton)values(true)on conflict(singleton)do nothing;
 create table devfolio_private.owner_sessions(session_id uuid primary key,owner_id uuid not null,online boolean not null,expires_at timestamptz not null);
 create table devfolio_private.epochs(chat_id text primary key,epoch bigint not null default 0);
 create table devfolio_private.alerts(

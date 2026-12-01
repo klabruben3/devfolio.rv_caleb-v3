@@ -43,7 +43,7 @@ export default function Intro() {
             }}
           >
             <span className="text-[#E9B44C]/70 text-lg">
-              "Every project is a question I didn't know how to ask yet."
+              &ldquo;Every project is a question I didn’t know how to ask yet.&rdquo;
             </span>
           </div>
         </div>

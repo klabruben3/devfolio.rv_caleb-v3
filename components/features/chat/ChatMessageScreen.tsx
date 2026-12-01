@@ -5,7 +5,7 @@ import { Message } from "@/components/ui/types";
 import { useAuthContext, useChatContext, useVisitorContext } from "@/context";
 import { useLenis } from "lenis/react";
 import { Send } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import UpdateDetails from "./visitor/UpdateDetails";
 import MyContactDetails from "./visitor/MyContactDetails";
 import { send } from "./actions";
@@ -27,7 +27,7 @@ export default function ChatMessageScreen() {
   //
 
   // Fetch messages for message.chat_id === currChatId
-  async function initialize() {
+  const initialize = useCallback(async () => {
     const { data: Messages } = await supabase
       .from("messages")
       .select("*")
@@ -37,7 +37,7 @@ export default function ChatMessageScreen() {
     if (Messages) {
       setAdminMessages(Messages);
     }
-  } //
+  }, [currChatId]);
 
   // Visitor messages
   const {
@@ -76,7 +76,7 @@ export default function ChatMessageScreen() {
 
   useEffect(() => {
     if (!isAuth) return; // only for for Rubza👇👇👇
-    initialize();
+    void supabase.auth.getSession().then(initialize);
 
     // Subscribe to message changes
     const messagesInsertsChannel = supabase
@@ -98,14 +98,14 @@ export default function ChatMessageScreen() {
     return () => {
       supabase.removeChannel(messagesInsertsChannel);
     };
-  }, []);
+  }, [currChatId, initialize, isAuth]);
 
   // Stops Lenis from running upon mouse enter
   const lenis = useLenis();
   useEffect(() => {
     if (hoveringChat) lenis?.stop();
     else lenis?.start();
-  }, [hoveringChat]);
+  }, [hoveringChat, lenis]);
 
   return (
     <>
@@ -136,7 +136,7 @@ export default function ChatMessageScreen() {
               <>
                 Ruben is not online right now.
                 <br />
-                Leave a message and he'll get back to you.
+                Leave a message and he’ll get back to you.
                 <br />
                 <span
                   onClick={handleUserDetails}

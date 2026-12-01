@@ -1,5 +1,6 @@
--- ISOLATED TEST / REVIEW ONLY. Apply with the notification proposal in one reviewed transaction.
--- Seed settings.owner_id to the existing single owner before executing this file.
+-- Shared privacy guards: isolated tests and the separately approved privacy-only rollout.
+-- Already installed on the hosted Devfolio project; do not reapply there.
+-- Fresh isolated databases must bootstrap settings.owner_id to the existing owner first.
 do $$begin if not exists(select 1 from devfolio_private.settings where owner_id is not null)then raise exception 'Configure and verify the existing owner before hardening';end if;end$$;
 do $$begin if not exists(select 1 from pg_policies p cross join devfolio_private.settings s where p.schemaname='public' and p.tablename='messages' and p.policyname='admin full access on messages' and position(s.owner_id::text in p.qual)>0)then raise exception 'Configured owner must match the existing reviewed owner policy';end if;end$$;
 alter table public.chats add column visitor_auth_id uuid default auth.uid();

@@ -47,7 +47,7 @@ export default function Nav() {
   const mediaType = useMediaType();
   const [showMore, setShowMore] = useState(false);
   const containerNavRef = useRef<HTMLDivElement | null>(null);
-  const navItemsRef = useRef(initialNavItems);
+  const [navItems, setNavItems] = useState(initialNavItems);
   const { pin, setPin } = usePinContext();
 
   const section = useSection();
@@ -58,7 +58,7 @@ export default function Nav() {
       ? 1
       : mediaType === "tablet"
         ? 3
-        : navItemsRef.current.length;
+        : navItems.length;
 
   useEffect(() => {
     if (!showMore) return;
@@ -90,7 +90,7 @@ export default function Nav() {
       >
         <ul className="flex items-center gap-1">
           <AnimatePresence>
-            {navItemsRef.current.slice(0, visibleCount).map((item, i) => {
+            {navItems.slice(0, visibleCount).map((item, i) => {
               const Icon = item.icon;
               return (
                 <motion.li
@@ -138,7 +138,9 @@ export default function Nav() {
 
       {!(mediaType === "desktop") && (
         <motion.button
-          onClick={() => setShowMore(true)}
+          aria-label="More navigation"
+          aria-expanded={showMore}
+          onClick={() => setShowMore(value => !value)}
           className="flex justify-center items-center w-13.5 bg-card rounded-full border border-border cursor-pointer active:scale-90 transition-transform duration-250"
           animate={{ height: showMore ? 22 : 44 }}
           transition={{ duration: 0.25 }}
@@ -162,8 +164,8 @@ export default function Nav() {
         {!(mediaType === "desktop") && showMore && (
           <nav aria-label="Hidden Navigation">
             <ul className="flex flex-col items-end gap-1">
-              {navItemsRef.current
-                .slice(visibleCount, navItemsRef.current.length)
+              {navItems
+                .slice(visibleCount, navItems.length)
                 .map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -178,14 +180,12 @@ export default function Nav() {
                     >
                       <button
                         onClick={() => {
-                          const temp = navItemsRef.current[0];
-                          const currentI = navItemsRef.current.findIndex(
-                            (navItem) => navItem.section === item.section,
-                          );
-
-                          navItemsRef.current[0] =
-                            navItemsRef.current[currentI];
-                          navItemsRef.current[currentI] = temp;
+                          setNavItems(current => {
+                            const next = [...current];
+                            const selected = next.findIndex(navItem => navItem.section === item.section);
+                            [next[0], next[selected]] = [next[selected], next[0]];
+                            return next;
+                          });
                           router.push(
                             item.section === "intro" ? "/" : `/${item.section}`,
                           );

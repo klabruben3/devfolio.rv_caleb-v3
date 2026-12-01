@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "../";
 import {
@@ -41,10 +41,19 @@ const lastSeenVariants = {
   },
 };
 
+const desktopQuery = '(hover: hover) and (pointer: fine)';
+function subscribeDesktop(callback: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+}
+const readDesktop = () => window.matchMedia(desktopQuery).matches;
+const serverDesktop = () => false;
+
 export default function LivePresence() {
   const [hovered, setHovered] = useState(false);
   const [extend, setExtend] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
+  const isDesktop = useSyncExternalStore(subscribeDesktop, readDesktop, serverDesktop);
   const [showLastSeen, setShowLastSeen] = useState(false);
   const { isAuth, isOnline, lastSeen } = useAuthContext();
   const { chatId } = useVisitorContext();
@@ -87,18 +96,7 @@ export default function LivePresence() {
   };
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    setIsDesktop(mediaQuery.matches);
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      setIsDesktop(e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
     return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
@@ -113,10 +111,11 @@ export default function LivePresence() {
   useEffect(() => {
     if (isAuth || !chatId) return;
 
-    setShowLastSeen(true);
+    const reveal = setTimeout(() => setShowLastSeen(true), 0);
     lastSTimeoutRef.current = setTimeout(() => setShowLastSeen(false), 5000);
 
     return () => {
+      clearTimeout(reveal);
       if (lastSTimeoutRef.current) clearTimeout(lastSTimeoutRef.current);
     };
   }, [isOnline, isAuth, chatId]);

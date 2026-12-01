@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, FileText, Mail } from "lucide-react";
+import Image from "next/image";
+import { ExternalLink, FileText } from "lucide-react";
 
 const socialLinks = [
   {
@@ -73,9 +74,12 @@ export default function Footer() {
                   fontSize: "12px",
                 }}
               >
-                <img
+                <Image
+                  width={14}
+                  height={14}
+                  unoptimized
                   src={icon}
-                  alt={label}
+                  alt=""
                   className="transition-transform w-3.5 group-hover:-translate-y-px"
                 />
                 {label}
