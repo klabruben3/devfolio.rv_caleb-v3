@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { publicGraph } from "@/lib/public-identity";
+import { publicGraph, publicIdentity } from "@/lib/public-identity";
 import MotionPreferences from '@/components/features/MotionPreferences';
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -22,46 +22,46 @@ import {
 } from "@/context";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://klab.nullorigin.tech"),
-  alternates: { canonical: 'https://klab.nullorigin.tech/' },
+  metadataBase: new URL(publicIdentity.portfolioOrigin),
+  alternates: { canonical: publicIdentity.portfolioOrigin + '/' },
 
   title: {
-    default: "Ruben Caleb | Founder & CEO of Null Origin",
+    default: "Ruben Caleb | Full-stack Software Engineer | Founder & CEO, Null Origin",
     template: "%s | Ruben Caleb",
   },
   description:
-    "Ruben Caleb is the founder and CEO of Null Origin and a hands-on full-stack software engineer building Academiq, North Star and connected software systems.",
+    "Ruben Caleb, full-stack software engineer and Founder & CEO of Null Origin. Academic tools, document processing, authenticated workflows and grounded AI integration.",
 
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
   },
 
   openGraph: {
-    title: "Ruben Caleb | Founder & CEO of Null Origin",
-    description: "Founder & CEO of Null Origin and hands-on full-stack software engineer. Explore selected products, projects and engineering work.",
+    title: "Ruben Caleb | Full-stack Software Engineer | Founder & CEO, Null Origin",
+    description: "Full-stack software engineer and Founder & CEO, Null Origin. Explore practical applications, document processing and grounded AI integration.",
     url: "/",
     siteName: "Ruben Caleb Portfolio",
     type: "website",
     images: [
       {
-        url: "https://klab.nullorigin.tech/og",
+        url: publicIdentity.portfolioOrigin + '/og',
         width: 1200,
         height: 630,
-        alt: "Ruben Caleb — Founder & CEO and full-stack software engineer",
+        alt: "Ruben Caleb — Full-stack software engineer and Founder & CEO",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Ruben Caleb | Founder & CEO of Null Origin",
-    description: "Projects, experiments, and web development work.",
+    title: "Ruben Caleb | Full-stack Software Engineer | Founder & CEO, Null Origin",
+    description: "Full-stack software engineering, data workflows, automation and grounded AI integration.",
     images: [
       {
-        url: "https://klab.nullorigin.tech/og",
+        url: publicIdentity.portfolioOrigin + '/og',
         width: 1200,
         height: 630,
-        alt: "Ruben Caleb — Founder & CEO and full-stack software engineer",
+        alt: "Ruben Caleb — Full-stack software engineer and Founder & CEO",
       },
     ],
   },

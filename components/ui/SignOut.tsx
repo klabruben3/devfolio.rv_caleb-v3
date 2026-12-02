@@ -42,6 +42,8 @@ export default function SignOut() {
     <>
       {!showLogin && (
         <button
+          aria-label={isAuth ? "Sign out owner session" : "Ruben Caleb signature mark"}
+          disabled={!isAuth}
           onClick={() => {
             if (isAuth) handleSignOut();
           }}

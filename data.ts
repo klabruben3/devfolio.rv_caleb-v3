@@ -261,7 +261,7 @@ const timelineNodes = [
       {
         label: "Buhle Bezwe ECD",
         type: "project",
-        desc: "Shipped a client-facing website for a real early childhood development centre, where the constraints came from an organisation rather than a coding exercise.",
+        desc: "Built a website for a family member’s early childhood development centre as personal work. This was not a formally commissioned Null Origin engagement.",
       },
       {
         label: "Realtime experiments",
@@ -311,350 +311,125 @@ const timelineNodes = [
 
 const projects = [
   {
-    id: "academiq",
-    name: "Academiq",
-    tagline: "An academic workspace that understands the semester",
-    status: "Live",
-    year: "2026 – present",
-    kind: "Product",
-    repoUrl: null,
-    liveUrl: "https://academiq-nwu.vercel.app",
-    problem:
-      "Academic information is fragmented across study guides, learning platforms, calendars, spreadsheets, announcements and individual module pages.",
-    motivation:
-      "I wanted one place where a student could understand what is happening academically — what is next, where they stand, and what needs attention.",
-    tech: [
+    "id": "academiq",
+    "name": "Academiq",
+    "tagline": "Academic planning backed by explicit rules and data",
+    "status": "Active",
+    "year": "2026 – present",
+    "kind": "Internal product",
+    "repoUrl": null,
+    "liveUrl": "https://academiq.studio/getstarted",
+    "problem": "Assessment dates, weights and marks are scattered across study guides and separate tools. Students need a consistent view of what is due and where they stand.",
+    "motivation": "I shape requirements and build the workspace with AI-assisted implementation, reviewing changes across the interface, relational data model and authenticated workflows.",
+    "tech": [
       "Next.js",
       "React",
       "TypeScript",
       "Supabase",
       "PostgreSQL",
-      "AI SDK",
-      "Cloudflare R2",
+      "SQL",
+      "REST / JSON"
     ],
-    lesson:
-      "The difficult part isn't displaying academic data. It's modelling enough of the rules behind it that the software can actually reason about a student's semester.",
-    future:
-      "Deeper academic integrations, stronger document intelligence, better reasoning through Iris and a much larger module template ecosystem.",
+    "lesson": "Deterministic weighted calculations distinguish zero from missing marks. Owner-scoped server tools give Iris academic context while handling ambiguous module and year matches. Planning rules are kept separate from official university rules.",
+    "future": "The core planning workspace is implemented. Iris has restricted fictional-account provider acceptance; general AI access and payments remain disabled. Document extraction is an integration in development.",
+    "previewUrl": null,
+    "reasonToAbandon": null
   },
   {
-    id: "devfolio",
-    name: "Devfolio v3",
-    tagline: "A portfolio that became a workspace",
-    status: "Live",
-    year: "2026 – present",
-    kind: "Personal system",
-    repoUrl: "https://github.com/klabruben3/devfolio.rv_caleb-v3",
-    liveUrl: "https://devfolio-rv-caleb-v3.vercel.app",
-    problem:
-      "Most portfolios become stale the moment they're deployed. They show work, but they don't participate in it.",
-    motivation:
-      "The first version was simply a place to show what I could build. Each rebuild became a way to test how much further a personal site could go.",
-    tech: [
+    "id": "medusa",
+    "name": "Medusa",
+    "tagline": "Documents into reviewable academic drafts",
+    "status": "Building",
+    "year": "2026",
+    "kind": "Academiq subsystem",
+    "repoUrl": null,
+    "liveUrl": null,
+    "problem": "Study guides contain useful module information in inconsistent PDFs, tables, DOCX files and scanned images. Extracted data needs provenance and validation before it can be trusted.",
+    "motivation": "I define extraction requirements and review AI-assisted Python/FastAPI changes, edge cases and source evidence. Medusa is part of Academiq, rather than a separate commercial client project.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "PDF / DOCX",
+      "Tesseract OCR",
+      "REST / JSON"
+    ],
+    "lesson": "Ordered source blocks retain filename, page and origin. Bounded section classification feeds identity, grading and calendar workers; deterministic merging and strict validation return warnings with an unsaved draft for review. The current default is source-section processing, not vector retrieval.",
+    "future": "Authenticated extraction jobs and owner-scoped status reads exist. Hosted end-to-end extraction acceptance remains incomplete; the asynchronous API is not an indefinitely durable distributed queue.",
+    "previewUrl": null,
+    "reasonToAbandon": null
+  },
+  {
+    "id": "nullorigin",
+    "name": "Null Origin workflows",
+    "tagline": "Scoped workspaces for requests, reviews and approvals",
+    "status": "Active",
+    "year": "October 2026 – present",
+    "kind": "Founder-built business platform",
+    "repoUrl": null,
+    "liveUrl": "https://nullorigin.tech/company",
+    "problem": "Project requests need clear ownership, review states and an auditable record of decisions across client and staff interfaces.",
+    "motivation": "As Founder & CEO, I own priorities, engineering review, QA and release decisions. I use AI-assisted delivery while checking schemas, permissions and regression cases; this is a solo founder role.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase",
+      "SQL",
+      "Authentication"
+    ],
+    "lesson": "Guarded SQL operations and actor-attributed snapshots support request, quotation, approval and completion workflows. Version checks reject stale changes; scoped conversations and notification queues connect the workspaces.",
+    "future": "Implemented workflow source supports these behaviors. A queued notification does not establish delivered email, and presentation captures do not establish live checkout or renewal acceptance.",
+    "previewUrl": null,
+    "reasonToAbandon": null
+  },
+  {
+    "id": "devfolio",
+    "name": "Devfolio v3",
+    "tagline": "A personal technical showcase with realtime conversations",
+    "status": "Active",
+    "year": "2026 – present",
+    "kind": "Personal project",
+    "repoUrl": "https://github.com/klabruben3/devfolio.rv_caleb-v3",
+    "liveUrl": "https://devfolio-rv-caleb-v3.vercel.app/",
+    "problem": "A portfolio should explain engineering decisions and provide a direct way to discuss the work.",
+    "motivation": "I built and iterated the personal portfolio and its visitor/owner interaction model. It predates the founder role and is not evidence of a paying Null Origin customer.",
+    "tech": [
       "Next.js",
       "React",
       "TypeScript",
       "Supabase",
-      "PostgreSQL",
       "Realtime",
-    ],
-    lesson:
-      "A public website and an internal tool don't necessarily have to be separate products. Identity, permissions and state can completely change what the same interface becomes.",
-    future:
-      "Move more of the site into database-driven content and continue turning it into a configurable digital headquarters for my work.",
-  },
-  {
-    id: "workbench",
-    name: "Workbench",
-    tagline: "Your work, connected.",
-    status: "Abandoned",
-    year: "2026",
-    kind: "Developer workspace",
-    repoUrl: "https://github.com/klabruben3/workbench",
-    liveUrl: "https://workbenchdev.vercel.app",
-
-    problem:
-      "GitHub remembers code and LinkedIn remembers job titles, but neither captures the full story of how a developer's projects, ideas, decisions, experiments and knowledge evolve.",
-
-    motivation:
-      "Workbench began as the private operating layer behind Devfolio — a place where I could manage the work that my public portfolio represents. It evolved into an idea for a developer workspace that connects projects, engineering notes, technologies, decisions and activity into one living system.",
-
-    tech: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Supabase",
-      "AI SDK",
-      "OpenAI",
-      "Gemini",
-      "Groq",
-    ],
-
-    lesson:
-      "A developer portfolio becomes far more useful when it is a projection of an active workspace instead of a separate website that has to be maintained manually.",
-
-    future:
-      "Some of the ideas explored here may eventually become part of Devfolio, particularly project management, contextual AI and controlling what information is exposed publicly.",
-
-    reasonToAbandon:
-      "I eventually realized that much of what Workbench was meant to become could live directly inside Devfolio. More importantly, I wasn't convinced that a standalone developer workspace solved a strong enough problem to justify turning it into its own product.",
-  },
-  {
-    id: "ilayers",
-    name: "iLayers",
-    tagline: "A community experiment around reusable UI solutions",
-    status: "Abandoned",
-    year: "2026",
-    kind: "Product experiment",
-    repoUrl: "https://github.com/klabruben3/layers",
-    liveUrl: "https://ilayers.vercel.app/",
-    problem:
-      "Useful interface solutions are scattered across repositories, snippets, component libraries and posts, usually without much context about where they came from or how they are actually used.",
-    motivation:
-      "ReactBits made reusable components feel discoverable. I wanted to push that idea toward a community: developers could publish solutions, attach their code, and eventually generate visual previews through tools such as CodeSandbox or Remotion so people could understand a component before opening the implementation.",
-    tech: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Motion",
-      "Remotion",
       "Tailwind CSS",
+      "Motion"
     ],
-    lesson:
-      "A project can be technically rich and still have a weak product thesis. iLayers taught me a lot about responsive UI, reusable interaction patterns and component architecture, but it also taught me to ask whether the problem is valuable enough before continuing to deepen the architecture.",
-    future:
-      "The standalone product is not a priority, but many of its interaction patterns and reusable components can continue living inside newer projects.",
-    reasonToAbandon:
-      "I spent too much time refining responsiveness and interface details before resolving the more important architectural and product questions. Eventually I stopped believing the standalone platform was valuable enough to justify the amount of work it would require.",
+    "lesson": "Anonymous visitor sessions, persisted conversations, realtime subscriptions, unread state and owner presence are implemented. The owner inbox is authenticated. Content is maintained in code; a complete content CMS has not shipped.",
+    "future": "This local review adds current engineering case studies and a public-safe CV. Live authentication and database authorization are separate from mocked browser and isolated SQL checks.",
+    "previewUrl": null,
+    "reasonToAbandon": null
   },
   {
-    id: "space-tourism",
-    name: "Space Tourism",
-    tagline: "A focused responsive frontend exercise in Next.js",
-    status: "Completed",
-    year: "2026",
-    kind: "Frontend challenge",
-    repoUrl: "https://github.com/klabruben3/space-tourism",
-    liveUrl: "https://space-tourism-swart-kappa.vercel.app/",
-    problem:
-      "I wanted a project where the visual target was already defined so I could focus entirely on implementation quality, responsive behaviour and translating a polished design into React.",
-    motivation:
-      "Frontend Mentor removed the need to invent a product and made the challenge much more direct: reproduce the experience accurately while testing how comfortable I had become with React, Next.js and responsive layouts.",
-    tech: ["Next.js", "React", "TypeScript", "Responsive Design", "CSS"],
-    lesson:
-      "Not every useful project needs a novel product idea. A constrained implementation challenge can expose weaknesses in layout, responsiveness and component structure much faster than an open-ended build.",
-    future:
-      "It remains a reference point for how much more deliberate my frontend implementation had become before the larger product work of 2026.",
-  },
-  {
-    id: "medusa",
-    name: "Medusa",
-    tagline: "Documents in. Structured academic data out.",
-    status: "Active",
-    year: "2026 – present",
-    kind: "Backend service",
-    repoUrl: "https://github.com/klabruben3/medusa",
-    liveUrl: null,
-    problem:
-      "University study guides contain the information Academiq needs, but that information arrives as messy human-oriented documents rather than predictable schemas.",
-    motivation:
-      "Adding every module manually doesn't scale. I wanted to see how far a document-processing system could go toward building modules automatically.",
-    tech: ["Python", "FastAPI", "pdfplumber", "VoyageAI", "ChromaDB", "Groq"],
-    lesson:
-      "Extraction isn't just an LLM problem. Layout, tables, chunking, retrieval, validation and strict schema rules often matter more than the final prompt.",
-    future:
-      "More reliable extraction, OCR support, stronger validation and tighter integration with Academiq's module creation pipeline.",
-  },
-  {
-    id: "phase-shift",
-    name: "Phase Shift",
-    tagline: "A world that exists beyond the viewport",
-    status: "Paused",
-    year: "2026 – present",
-    kind: "Realtime system",
-    repoUrl: null,
-    liveUrl: "https://phase-shift-alpha.vercel.app",
-    problem:
-      "Multiplayer movement becomes fragile when clients are allowed to define their own version of where the world is.",
-    motivation:
-      "I wanted to understand multiplayer architecture below the visual layer: authority, simulation, latency, interpolation and world state.",
-    tech: [
+    "id": "northstar",
+    "name": "North Star",
+    "tagline": "Named spatial canvases with device persistence",
+    "status": "Active",
+    "year": "2026",
+    "kind": "Internal product",
+    "repoUrl": null,
+    "liveUrl": "https://northstar.nullorigin.tech/",
+    "problem": "A visual workspace needs to preserve relationships and camera context without losing work when its storage format changes.",
+    "motivation": "I guide product requirements and AI-assisted engineering review across the canvas editor, persistence and controlled sharing.",
+    "tech": [
       "TypeScript",
-      "Socket.IO",
-      "Node.js",
-      "Realtime",
-      "Authoritative Server",
-      "Monorepo",
+      "React",
+      "IndexedDB",
+      "REST / JSON"
     ],
-    lesson:
-      "Screen coordinates and world coordinates are fundamentally different things. Once the server owns the world, the client becomes a projection of it.",
-    future:
-      "Smooth interpolation, input reconciliation, vicinity-based updates and server-managed spatial partitioning.",
-  },
-  {
-    id: "buhle-bezwe",
-    name: "Buhle Bezwe ECD",
-    tagline: "A digital home for a growing ECD centre",
-    status: "Live",
-    year: "2026",
-    kind: "Client work",
-    repoUrl: null,
-    liveUrl: "https://buhle-bezwe.vercel.app",
-    problem:
-      "The centre needed a modern online presence that could clearly communicate its programmes, services and identity to parents.",
-    motivation:
-      "It was an opportunity to build something for a real organisation rather than another project existing only as a technical exercise.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    lesson:
-      "Real products have audiences, constraints and content that exist independently of what is technically interesting to build.",
-    future:
-      "Parent and administrative tooling could eventually turn the public site into a larger operational platform.",
-  },
-  {
-    id: "pixel-kombat",
-    name: "Pixel Kombat",
-    tagline: "Learning systems through a C++ arcade game",
-    status: "Completed",
-    year: "2025",
-    kind: "Game",
-    previewUrl:
-      "https://pub-e0e2a034e8f444d6a0eaf223917c7e25.r2.dev/images/2026-09-19%2005-45-59.gif",
-    repoUrl: "https://github.com/klabruben3/Pixel-Kombat",
-    liveUrl:
-      "https://pub-e0e2a034e8f444d6a0eaf223917c7e25.r2.dev/apps/pixel-kombat.zip",
-    problem:
-      "I wanted to take the C++ I was learning academically and use it in something with movement, state, rules and visible consequences.",
-    motivation:
-      "Games force many small programming ideas to work together at once. That made it a useful bridge between learning syntax and thinking in interacting systems.",
-    tech: ["C++", "Game Logic", "State", "Collision"],
-    lesson:
-      "A program becomes much easier to reason about once behaviour, state and responsibilities are separated instead of being treated as one large loop.",
-    future:
-      "Its ideas later reappeared at a much larger scale in Phase Shift, where movement and state became networked and server-authoritative.",
-  },
-  {
-    id: "crash-distribution-analyzer",
-    name: "Crash Distribution Analyzer",
-    tagline: "Statistics, probability and Python in one small tool",
-    status: "Completed",
-    year: "2025",
-    kind: "Data experiment",
-    repoUrl: "https://github.com/klabruben3/crash-distribution-analyzer",
-    liveUrl: null,
-    problem:
-      "I wanted to understand whether multiplier data could be described meaningfully by known statistical distributions instead of relying on intuition.",
-    motivation:
-      "It gave me a reason to move Python beyond coursework and use it for data analysis, plotting and probability questions I actually wanted answered.",
-    tech: ["Python", "Statistics", "Probability", "Data Analysis"],
-    lesson:
-      "Programming became more useful once I stopped seeing languages as identities and started choosing them according to the problem.",
-    future:
-      "That comfort with Python later made it a natural choice for Medusa's document and AI processing pipeline.",
-  },
-  {
-    id: "devfolio-v2",
-    name: "Devfolio v2",
-    tagline: "The portfolio rebuild that moved me into Next.js",
-    status: "Completed",
-    year: "2025",
-    kind: "Portfolio iteration",
-    repoUrl: "https://github.com/klabruben3/devfolio.rv_caleb-v2",
-    liveUrl: "https://devfoliorvcaleb.vercel.app/",
-    problem:
-      "The first portfolio had become a snapshot of what I knew when I built it. I wanted to rebuild it with the newer tools and interaction ideas I had picked up rather than keep patching the original.",
-    motivation:
-      "Version two was where the idea of deliberately rebuilding the same personal product started to make sense: the portfolio itself could show how my engineering approach was changing.",
-    tech: ["Next.js", "React", "TypeScript", "Responsive Design", "Animation"],
-    lesson:
-      "Rebuilding the same product is useful when the goal is not cosmetic redesign but comparing two different levels of understanding. Versioning became a way to preserve that progression instead of erasing it.",
-    future:
-      "Its role is historical now; Devfolio v3 carries the living version of the idea.",
-  },
-  {
-    id: "devfolio-v1",
-    name: "Devfolio v1",
-    tagline: "The first portfolio I treated as an actual React project",
-    status: "Completed",
-    year: "2025",
-    kind: "Portfolio iteration",
-    repoUrl: "https://github.com/klabruben3/devfolio.rv-caleb",
-    liveUrl: "https://klabruben3.github.io/devfolio.rv-caleb/",
-    problem:
-      "I needed a place that could present my work while giving me enough room to experiment with the React patterns I was learning.",
-    motivation:
-      "Instead of building another isolated challenge, I wanted one project that could keep absorbing new UI ideas: project previews, skill visualisation, dynamic content and increasingly reusable components.",
-    tech: ["React", "Vite", "JavaScript", "CSS", "Component Design"],
-    lesson:
-      "A portfolio can be more than a container for finished work. For me it became a recurring engineering surface where each new idea could be tested against something I already understood.",
-    future:
-      "The project eventually gave way to v2, then v3, but the habit of using Devfolio as an experimental surface survived every rewrite.",
-  },
-  {
-    id: "clean-chase",
-    name: "Clean Chase",
-    tagline: "Random motion, chained pursuit and browser animation",
-    status: "Completed",
-    year: "2025",
-    kind: "Browser experiment",
-    repoUrl: "https://github.com/klabruben3/clean-chase",
-    liveUrl: "https://klabruben3.github.io/clean-chase/",
-    problem:
-      "I wanted motion that felt continuously alive without scripting a fixed path: one point should keep choosing new targets while a trail of other points follows it.",
-    motivation:
-      "The experiment was small enough to let me focus on the mechanics themselves — random targets, distance checks, interpolation, canvas rendering and the visual behaviour that emerges when every circle chases the one before it.",
-    tech: [
-      "JavaScript",
-      "Canvas API",
-      "requestAnimationFrame",
-      "Web Workers",
-      "Geometry",
-    ],
-    lesson:
-      "A tiny visual experiment can teach a surprising amount. Motion became a problem of state, distance and update loops rather than a CSS effect, and it was one of the first times I deliberately pushed work through lower-level browser APIs.",
-    future:
-      "The project is complete as an experiment, but the same attraction to procedural motion and systems-driven visuals keeps resurfacing in later interfaces and game work.",
-  },
-  {
-    id: "fastnote",
-    name: "FastNote 2.0",
-    tagline: "A simple notes app that became a programming practice ground",
-    status: "Completed",
-    year: "2024",
-    kind: "Learning project",
-    repoUrl: "https://github.com/klabruben3/FastNote-2.0",
-    liveUrl: "https://klabruben3.github.io/FastNote-2.0/src/",
-    problem:
-      "There was no missing note-taking product that needed to exist. I mainly wanted a complete application-shaped project where I could repeatedly practice JavaScript, interface state and animation.",
-    motivation:
-      "At that stage, having something substantial in the toolbox mattered. FastNote gave new programming concepts somewhere concrete to land, even when the product itself was solving an already-solved problem.",
-    tech: ["HTML", "CSS", "JavaScript", "DOM", "Animation"],
-    lesson:
-      "A project does not need to be commercially original to be valuable as practice. The important part was the amount of repetition: state changes, interactions, animation timing and the discipline of finishing behaviour rather than only styling screens.",
-    future:
-      "Its value is historical rather than product-oriented. It marks the point where small web exercises started turning into application-shaped builds.",
-  },
-  {
-    id: "frontend-foundations",
-    name: "Frontend Foundations",
-    tagline: "The small builds that taught me how the browser works",
-    status: "Completed",
-    year: "2022 – 2025",
-    kind: "Learning archive",
-    repoUrl: null,
-    liveUrl: null,
-    problem:
-      "I needed a way to turn HTML, CSS and JavaScript from things I had read about into skills I could actually use without following a tutorial line for line.",
-    motivation:
-      "I learned fastest when I had something concrete to reproduce, change or invent — from Frontend Mentor challenges to tiny interactions and utilities.",
-    tech: ["HTML", "CSS", "JavaScript", "SCSS", "React", "Canvas API"],
-    lesson:
-      "The habit that lasted was more important than any individual project: imagine something, find the missing knowledge, learn it, build it, then repeat.",
-    future:
-      "Those projects remain the baseline I can compare everything else against — from styling cards to designing full application systems.",
-  },
+    "lesson": "Named canvases, relationship validation and camera scopes are backed by transactional IndexedDB persistence and migration/recovery safeguards. Sharing separates viewer access from authenticated editor proposals.",
+    "future": "Implementation and dated local verification exist. This is not a claim of universal viewer-only sharing, live collaborative editing or fresh public-release acceptance.",
+    "previewUrl": null,
+    "reasonToAbandon": null
+  }
 ];
 
 // ─── Ideas ────────────────────────────────────────────────────────────────────

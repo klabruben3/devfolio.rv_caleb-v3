@@ -112,19 +112,24 @@ function Home({ iconUrl }: { iconUrl: string }) {
 
             <div
               style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 8,
                 fontSize: 26,
                 color: "#7a7a6a",
               }}
             >
-              Founder & CEO of Null Origin · Full-stack software engineer
+              <span>Full-stack Software Engineer</span>
+              <span>Founder &amp; CEO, Null Origin</span>
             </div>
           </div>
 
           <div
             style={{
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
+              flexDirection: "column",
+              gap: 8,
+              alignItems: "flex-start",
               width: "100%",
             }}
           >
@@ -137,7 +142,7 @@ function Home({ iconUrl }: { iconUrl: string }) {
                 lineHeight: 1.5,
               }}
             >
-              &gt; building for the web since 2022
+              Data workflows · Document processing · Grounded AI
             </div>
 
             <div style={{ fontSize: 15, color: "#7a7a6a" }}>

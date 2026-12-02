@@ -7,10 +7,10 @@ export const publicIdentity = {
 };
 export const person = {
   '@type': 'Person', '@id': publicIdentity.personId, name: 'Ruben Caleb',
-  url: publicIdentity.portfolioOrigin + '/', jobTitle: 'Founder & CEO',
-  description: 'Founder and CEO of Null Origin (Pty) Ltd and a hands-on full-stack software engineer building products including Academiq and North Star.',
+  url: publicIdentity.portfolioOrigin + '/', jobTitle: 'Full-stack Software Engineer | Founder & CEO, Null Origin',
+  description: 'Full-stack software engineer and Founder & CEO of Null Origin, building practical applications, data workflows and grounded AI integrations.',
   worksFor: {'@id': publicIdentity.organizationId},
-  sameAs: ['https://github.com/klabruben3'],
+  sameAs: ['https://github.com/klabruben3', 'https://www.linkedin.com/in/ruben-caleb-software-developer/'],
 };
 export const organization = {
   '@type': 'Organization', '@id': publicIdentity.organizationId,

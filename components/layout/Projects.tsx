@@ -59,7 +59,7 @@ export default function Projects() {
       <div className="lg:hidden mb-8">
         <label
           htmlFor="project-selector"
-          className="block text-[9px] tracking-widest uppercase text-[#E9B44C]/70 mb-2"
+          className="block text-sm tracking-widest uppercase text-[#E9B44C]/70 mb-2"
           style={{ fontFamily: "'JetBrains Mono', monospace" }}
         >
           Select project
@@ -115,7 +115,7 @@ export default function Projects() {
         </div>
 
         <p
-          className="text-[10px] text-[#7A7A6A] mt-2"
+          className="text-sm text-[#7A7A6A] mt-2"
           style={{ fontFamily: "'JetBrains Mono', monospace" }}
         >
           {project.kind} / {project.year}
@@ -143,6 +143,7 @@ export default function Projects() {
           {projects.map((p, i) => (
             <button
               key={p.id}
+              aria-pressed={active === p.id}
               onClick={() => selectProject(p.id)}
               className={`
                 text-left
@@ -170,7 +171,7 @@ export default function Projects() {
 
                 <span
                   className={`
-                    text-[9px]
+                    text-sm
                     font-mono
                     shrink-0
                     ${statusStyles[p.status] || "text-[#7A7A6A]"}
@@ -181,7 +182,7 @@ export default function Projects() {
                 </span>
               </div>
 
-              <div className="text-[11px] text-[#7A7A6A] mt-0.5">
+              <div className="text-sm text-[#7A7A6A] mt-0.5">
                 {p.tagline}
               </div>
             </button>
@@ -206,6 +207,7 @@ export default function Projects() {
             <>
               <div className="absolute top-0 left-0 bg-[#131310]/50 w-full py-4 pr-4 flex justify-end border-b-2 z-10">
                 <button
+                  aria-label="Close project preview"
                   onClick={() => setShowPreview(false)}
                   className="ml-auto cursor-pointer"
                 >
@@ -250,7 +252,7 @@ export default function Projects() {
                   items-center
                   gap-x-2
                   gap-y-1
-                  text-[9px]
+                  text-sm
                   tracking-widest
                   uppercase
                   text-[#7A7A6A]
@@ -282,7 +284,7 @@ export default function Projects() {
 
                 <span
                   className={`
-                text-[9px]
+                text-sm
                 tracking-widest
                 uppercase
                 px-3
@@ -307,15 +309,15 @@ export default function Projects() {
                     content: project.problem,
                   },
                   {
-                    label: "Why It Exists",
+                    label: "My contribution",
                     content: project.motivation,
                   },
                   {
-                    label: "What I Learned",
+                    label: "Implementation",
                     content: project.lesson,
                   },
                   {
-                    label: "Future Possibilities",
+                    label: "Status and limits",
                     content: project.future,
                   },
                 ].map(({ label, content }) => (
@@ -323,7 +325,7 @@ export default function Projects() {
                     <p
                       className="
           text-[#E9B44C]/70
-          text-[10px]
+          text-sm
           tracking-widest
           uppercase
           mb-2
@@ -334,7 +336,7 @@ export default function Projects() {
                     </p>
 
                     <p
-                      className="text-[#F0EDE6]/75 text-sm leading-relaxed"
+                      className="text-[#F0EDE6]/75 text-base leading-relaxed"
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {content}
@@ -354,7 +356,7 @@ export default function Projects() {
                     <p
                       className="
           text-[#E9B44C]/70
-          text-[10px]
+          text-sm
           tracking-widest
           uppercase
           mb-2
@@ -365,7 +367,7 @@ export default function Projects() {
                     </p>
 
                     <p
-                      className="text-[#F0EDE6]/75 text-sm leading-relaxed max-w-4xl"
+                      className="text-[#F0EDE6]/75 text-base leading-relaxed max-w-4xl"
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {project.reasonToAbandon}
@@ -391,7 +393,7 @@ export default function Projects() {
                 >
                   <span
                     className="
-                  text-[9px]
+                  text-sm
                   tracking-widest
                   uppercase
                   text-[#7A7A6A]/60
@@ -408,7 +410,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       className="
-                    text-[10px]
+                    text-sm
                     tracking-widest
                     uppercase
                     px-3
@@ -432,7 +434,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       className="
-                    text-[10px]
+                    text-sm
                     tracking-widest
                     uppercase
                     px-3
@@ -457,7 +459,7 @@ export default function Projects() {
                         setShowPreview(true);
                       }}
                       className="
-                    text-[10px]
+                    text-sm
                     tracking-widest
                     uppercase
                     px-3
@@ -496,7 +498,7 @@ export default function Projects() {
                   <span
                     key={technology}
                     className="
-                  text-[10px]
+                  text-sm
                   px-2
                   py-1
                   border
