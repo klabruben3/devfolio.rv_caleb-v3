@@ -309,6 +309,17 @@ const timelineNodes = [
 
 // ─── Projects ─────────────────────────────────────────────────────────────────
 
+export const featuredProjects = [
+  { id: "academiq", problem: "Plan assessments, deadlines and marks.", contribution: "Requirements, data modeling and authenticated workflows; AI-assisted implementation and review." },
+  { id: "northstar", problem: "Keep visual workspaces across sessions.", contribution: "Product requirements and review of canvas editing, persistence and controlled sharing." },
+  { id: "nullorigin", problem: "Track client requests through delivery.", contribution: "Solo founder: workflow design, SQL permissions, engineering review, QA and releases." },
+];
+
+export const medusaParserCheck = {
+  summary: "On 14 November 2026, the isolated parser was exercised against 19 document cases: 14 normalised, five expected limitations were handled, and the parent process completed the run. This was a local parser check, not hosted AI accuracy or 19 successful academic imports.",
+  sourceUrl: "https://github.com/klabruben3/medusa/blob/2fc7b6b5c9070ab58040ea793670ccd6c64f2a2c/docs/academic-job-journal.md#L23",
+};
+
 const projects = [
   {
     "id": "academiq",
@@ -361,7 +372,7 @@ const projects = [
   },
   {
     "id": "nullorigin",
-    "name": "Null Origin workflows",
+    "name": "Null Origin Works",
     "tagline": "Scoped workspaces for requests, reviews and approvals",
     "status": "Active",
     "year": "October 2026 – present",

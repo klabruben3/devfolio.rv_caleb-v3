@@ -1,6 +1,7 @@
 import SignOut from "../ui/SignOut";
 import MessageRuben from "../features/MessageRuben";
 import Link from "next/link";
+import FeaturedProjects from "../features/FeaturedProjects";
 
 export default function Intro() {
   return (
@@ -28,6 +29,7 @@ export default function Intro() {
           </div>
         </div>
       </section>
+      <FeaturedProjects />
       <div id="about" className="mt-16 border-t border-[#F0EDE6]/15 pt-8 grid md:grid-cols-[1fr_2fr] gap-6 max-w-5xl">
         <h2 className="text-3xl" style={{fontFamily: "'DM Serif Display', serif"}}>About the work</h2>
         <div className="space-y-4 text-base leading-relaxed text-[#F0EDE6]/75">

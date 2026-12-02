@@ -220,3 +220,7 @@
 /* Clear keyboard focus across the retained interaction model. */
 a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #E9B44C; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The official Works SVG includes light/dark artwork; match its transparent surface. */
+.works-icon-surface { background: #f0ede6; border-radius: 22%; padding: 2px; }
+@media (prefers-color-scheme: dark) { .works-icon-surface { background: #131310; } }

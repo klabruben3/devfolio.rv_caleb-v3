@@ -1,19 +1,29 @@
 "use client";
 
-import { projects, statusStyles } from "@/data";
-import { useState } from "react";
+import { projects, statusStyles, medusaParserCheck } from "@/data";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import ProjectIcon from "../ui/ProjectIcon";
 import TypeFast from "../features/TypeFast";
 import { X } from "lucide-react";
 import { motion } from "motion/react";
 
 export default function Projects() {
-  const [active, setActive] = useState<string>(projects[0].id);
+  return <Suspense fallback={<section className="px-4 lg:px-8" aria-label="Projects">Loading projects…</section>}><ProjectBrowser /></Suspense>;
+}
+
+function ProjectBrowser() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const requested = searchParams.get("project");
+  const active = projects.find((item) => item.id === requested)?.id ?? projects[0].id;
   const [showPreview, setShowPreview] = useState(false);
 
   const project = projects.find((p) => p.id === active)!;
 
   const selectProject = (id: string) => {
-    setActive(id);
+    router.push(`/projects?project=${id}`, { scroll: false });
     setShowPreview(false);
   };
 
@@ -66,6 +76,7 @@ export default function Projects() {
         </label>
 
         <div className="relative">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 z-10"><ProjectIcon projectId={project.id} size={28} /></span>
           <select
             id="project-selector"
             value={active}
@@ -77,7 +88,7 @@ export default function Projects() {
               border-[rgba(240,237,230,0.12)]
               bg-[#131310]
               text-[#F0EDE6]
-              px-4
+              pl-18
               py-3
               pr-12
               outline-none
@@ -167,7 +178,7 @@ export default function Projects() {
               }}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="min-w-0">{p.name}</span>
+                <span className="min-w-0 flex items-center gap-2"><ProjectIcon projectId={p.id} size={28} /><span>{p.name}</span></span>
 
                 <span
                   className={`
@@ -267,12 +278,15 @@ export default function Projects() {
                     <span>{project.year}</span>
                   </div>
 
+                  <div className="flex items-center gap-3">
+                  <ProjectIcon projectId={project.id} size={44} />
                   <h3
                     className="text-[#F0EDE6] text-2xl"
                     style={{ fontFamily: "'DM Serif Display', serif" }}
                   >
                     {project.name}
                   </h3>
+                  </div>
 
                   <p
                     className="text-[#7A7A6A] text-sm mt-0.5 max-w-2xl"
@@ -343,6 +357,15 @@ export default function Projects() {
                     </p>
                   </div>
                 ))}
+
+                {project.id === "academiq" && <p className="md:col-span-2 text-sm leading-relaxed text-[#F0EDE6]/75">Medusa is Academiq’s document-processing subsystem. <Link className="text-[#E9B44C] underline underline-offset-4" href="/projects?project=medusa">Read the Medusa engineering detail →</Link></p>}
+
+                {project.id === "medusa" && <section aria-labelledby="medusa-testing-heading" className="md:col-span-2 border-t border-[#F0EDE6]/15 pt-6">
+                  <h4 id="medusa-testing-heading" className="text-lg text-[#E9B44C]">How I tested it</h4>
+                  <p className="mt-2 text-sm text-[#7A7A6A]">Local parser check · 14 November 2026</p>
+                  <p className="mt-3 text-base leading-relaxed text-[#F0EDE6]/75">{medusaParserCheck.summary}</p>
+                  <a className="inline-block mt-3 text-sm text-[#E9B44C] underline underline-offset-4" href={medusaParserCheck.sourceUrl} target="_blank" rel="noreferrer">Read the dated parser test record ↗</a>
+                </section>}
 
                 {project.reasonToAbandon && (
                   <div
