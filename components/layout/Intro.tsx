@@ -39,7 +39,7 @@ export default function Intro() {
           <p>North-West University — BSc Computer Science and Mathematics studies. Estimated completion: 2028–2029.</p>
         </div>
       </div>
-      <p className="mt-9 text-sm text-[#F0EDE6]/60">Updated 2 December 2026 · <Link className="underline" href="/projects">Project status and contribution details</Link></p>
+      <p className="mt-9 text-sm text-[#F0EDE6]/60">Updated 3 December 2026 · <Link className="underline" href="/projects">Project status and contribution details</Link></p>
     </section>
   );
 }

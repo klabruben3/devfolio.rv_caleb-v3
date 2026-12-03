@@ -68,7 +68,16 @@ interface ChatLayoutProps {
 function ChatLayout({ Icon, variant, action: setShowChat, read }: ChatLayoutProps) {
   const { chatId,visitorRead } = useVisitorContext();
   const {isAuth}=useAuthContext();
-  useEffect(() => {const open=()=>setShowChat(true);window.addEventListener('devfolio:message-ruben',open);if(location.hash==='#inbox'&&isAuth)open();return()=>window.removeEventListener('devfolio:message-ruben',open);},[setShowChat,isAuth]);
+  useEffect(() => {
+    const open=()=>setShowChat(true);
+    window.addEventListener('devfolio:message-ruben',open);
+    if(location.hash==='#inbox'&&isAuth){
+      // Consume the email-link intent once, so closing the inbox does not reopen it.
+      history.replaceState(history.state,'',location.pathname+location.search);
+      open();
+    }
+    return()=>window.removeEventListener('devfolio:message-ruben',open);
+  },[setShowChat,isAuth]);
   const styles = {
     online: {
       icon: "text-accent",

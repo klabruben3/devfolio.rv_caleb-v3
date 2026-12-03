@@ -3,6 +3,7 @@ import { useVisitorContext } from "@/context";
 import { supabase } from "@/lib/supabase/client";
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import RecoverGuest from './RecoverGuest';
 
 export default function SetupCard({
   onSubmit: setScreen,
@@ -14,47 +15,64 @@ export default function SetupCard({
   const [name, setName] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [setupError,setSetupError]=useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const { initialize } = useVisitorContext();
 
   const handleSubmit = async () => {
+    if(isSubmitting||!name.trim()||!agreed)return;
     setIsSubmitting(true);
+    setSetupError('');
+    try {
 
-    // 1. Sign in anonymously
-    const { data: authData, error: authError } =
-      await supabase.auth.signInAnonymously();
-    if (authError || !authData.user) {
-      console.error("Auth error:", authError);
-      return;
+    // Restore first. Never replace an existing guest because its first database read failed.
+    const {data:{session},error:sessionError}=await supabase.auth.getSession();
+    if(sessionError)throw Error('Session unavailable');
+    let user=session?.user;
+    if(user){
+      const verified=await supabase.auth.getUser();
+      if(verified.error||!verified.data.user)throw Error('Session verification unavailable');
+      user=verified.data.user;
+      if(user.is_anonymous!==true){setSetupError('Your owner session is open. Use the inbox to continue.');return;}
+      const existing=await supabase.from('visitors').select('chat_id').eq('auth_id',user.id).maybeSingle();
+      if(existing.error)throw Error('Conversation restoration unavailable');
+      if(existing.data){await initialize();setScreen();return;}
+    }else{
+      const signedIn=await supabase.auth.signInAnonymously();
+      if(signedIn.error||!signedIn.data.user)throw Error('Could not sign in');
+      user=signedIn.data.user;
     }
 
     // 2. Create chat
-    const { data: chat, error: chatError } = await supabase
-      .from("chats")
-      .insert({ visitor: name.trim() })
-      .select("id")
-      .single();
+    const pending=await supabase.from('chats').select('id,visitor').eq('visitor_auth_id',user.id).order('updated_at',{ascending:false}).limit(1).maybeSingle();
+    if(pending.error)throw Error('Conversation lookup unavailable');
+    const created=pending.data?{data:pending.data,error:null}:await supabase.from('chats').insert({visitor:name.trim()}).select('id,visitor').single();
+    const chat=created.data,chatError=created.error;
 
     if (chatError || !chat) {
       console.error("Chat error:", chatError);
+      setSetupError('Could not create the conversation. Please try again.');
       return;
     }
 
     // 3. Link visitor to chat
     const { error: visitorError } = await supabase.from("visitors").insert({
-      auth_id: authData.user.id,
+      auth_id: user.id,
       chat_id: chat.id,
-      name: name.trim(),
+      name: chat.visitor||name.trim(),
     });
 
     if (visitorError) {
       console.error("Visitor error:", visitorError);
+      setSetupError('Could not connect your conversation. Please try again.');
       return;
     }
     await initialize(); // fetches chatId into context
 
     setIsSubmitting(false);
     setScreen();
+    }catch{setSetupError('Could not start the conversation. Please try again.');}
+    finally{setIsSubmitting(false);}
   };
 
   useEffect(() => {
@@ -140,6 +158,7 @@ export default function SetupCard({
         />
 
         {/* Name input */}
+        <RecoverGuest onRecovered={async()=>{await initialize();setScreen();}}/>
         <label
           style={{
             fontFamily: "Plus Jakarta Sans",
@@ -216,6 +235,7 @@ export default function SetupCard({
         </label>
 
         {/* Buttons */}
+        {setupError&&<p role="alert" className="text-xs text-[#e9b44c] mb-3">{setupError}</p>}
         <button
           onClick={() => name.trim() && agreed && handleSubmit()}
           disabled={!name.trim() || !agreed || isSubmitting}

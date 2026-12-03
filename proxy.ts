@@ -15,6 +15,12 @@ export function proxy(request:NextRequest) {
   const target=legacyDestination(request.nextUrl.hostname,request.nextUrl.pathname,request.nextUrl.search,process.env.KLAB_REDIRECT_ENABLED==='true',process.env.KLAB_LEGACY_CHAT_MIGRATION_APPROVED==='true');
   if(target&&['GET','HEAD'].includes(request.method))return NextResponse.redirect(target,308);
   const response=NextResponse.next();
+  if(request.nextUrl.pathname==='/recover-guest'){
+    response.headers.set('Cache-Control','no-store');
+    response.headers.set('Referrer-Policy','no-referrer');
+    response.headers.set('X-Frame-Options','DENY');
+    response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
+  }
   if(/^\/(api|inbox|auth|login|qa|preview)(\/|$)/.test(request.nextUrl.pathname)||process.env.VERCEL_ENV==='preview')response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive');
   return response;
 }

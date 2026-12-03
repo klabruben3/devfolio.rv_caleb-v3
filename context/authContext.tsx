@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import { relativeTime } from "@/components/features/chat/actions";
 import { useVisitorContext } from "./VisitorContext";
 import { Chat } from "@/components/features/chat/admin/types";
+import {mergeChatRow,unreadChatCount}from'@/lib/chat-state';
 
 type AuthContextType = {
   isAuth: boolean;
@@ -22,8 +23,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isOnline, setIsOnline] = useState(false);
   const [lastSeen, setLastSeen] = useState("");
-  const [readChats, setReadChats] = useState<number | null>(null);
   const [chats, setChats] = useState<Chat[] | null>(null);
+  const readChats=unreadChatCount(chats);
 
   const { chatId } = useVisitorContext();
 
@@ -50,14 +51,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!user || user.is_anonymous !== false) return;
     setUser(user);
 
-    // Check unread chats
-    const { count } = await supabase
-      .from("chats")
-      .select("*", { count: "exact", head: true })
-      .eq("admin_read", false);
-
-    setReadChats(count);
-
     // Fetch all chats
     const { data: chats, error } = await supabase.from("chats").select("*");
 
@@ -82,6 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(u);
       } else {
         setUser(null);
+        setChats(null);
       }
     });
 
@@ -106,25 +100,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           "postgres_changes",
           { event: "UPDATE", schema: "public", table: "chats" },
           (payload) => {
-            const wasRead = payload.old.admin_read;
-            const isRead = payload.new.admin_read;
-
-            if (wasRead && !isRead) {
-              setReadChats((prev) => (prev ?? 0) + 1);
-            }
-
-            if (!wasRead && isRead) {
-              setReadChats((prev) => Math.max((prev ?? 0) - 1, 0));
-            }
-
-            // Keep chats list in sync
-            setChats((prev) =>
-              prev
-                ? prev.map((c) =>
-                    c.id === payload.new.id ? { ...c, ...payload.new } : c,
-                  )
-                : prev,
-            );
+            setChats(prev=>mergeChatRow(prev,payload.new as Chat));
           },
         )
         .subscribe();
@@ -135,9 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           "postgres_changes",
           { event: "INSERT", schema: "public", table: "chats" },
           (payload) => {
-            setChats((prev) =>
-              prev ? [...prev, payload.new as Chat] : [payload.new as Chat],
-            );
+            setChats(prev=>mergeChatRow(prev,payload.new as Chat,true));
           },
         )
         .subscribe();

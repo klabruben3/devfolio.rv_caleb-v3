@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import { supabase } from "@/lib/supabase/client";
@@ -25,8 +26,10 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
   const [visitorName, setVisitorName] = useState<string>("");
   const [visitorRead, setVisitorRead] = useState<boolean | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const authEpoch=useRef(0);
 
   const initialize = useCallback(async () => {
+    const epoch=authEpoch.current;
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -38,10 +41,8 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
       .select("chat_id, name")
       .single();
 
-    if (error || !visitor) {
-      await supabase.auth.signOut();
-      return;
-    }
+    // A temporary database/network failure must never revoke a saved guest session.
+    if (error || !visitor || epoch!==authEpoch.current) return;
 
     setChatId(visitor.chat_id);
     setVisitorName(visitor.name);
@@ -63,7 +64,7 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
       .eq("chat_id", visitor.chat_id)
       .order("time");
 
-    if (Messages) {
+    if (Messages && epoch===authEpoch.current) {
       setMessages(Messages);
     }
   }, []);
@@ -72,8 +73,23 @@ export function VisitorProvider({ children }: { children: React.ReactNode }) {
     // Wait for the existing browser session to finish restoring before loading private rows.
     let active = true;
     void supabase.auth.getSession().then(() => { if (active) void initialize(); });
-    return () => { active = false; };
+    return () => {
+      active=false;
+      // This is a numeric invalidation counter, not a DOM ref; the latest value is intentional.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      authEpoch.current++;
+    };
   }, [initialize]);
+
+  useEffect(()=>{
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+      if(!session||session.user.is_anonymous===false){
+        authEpoch.current++;
+        setChatId(null);setVisitorName('');setVisitorRead(null);setMessages([]);
+      }
+    });
+    return()=>subscription.unsubscribe();
+  },[]);
 
   useEffect(() => {
     if (!chatId) return;

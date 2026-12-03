@@ -1,10 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import vm from 'node:vm';import {createRequire}from'node:module';
+import {sameOriginRequest}from'../lib/same-origin.ts';
 const require=createRequire(import.meta.url),ts=require('typescript'),crypto=require('node:crypto');
 const owner='11111111-1111-4111-8111-111111111111',session='22222222-2222-4222-8222-222222222222';
 async function fixture(name,{user={id:owner,is_anonymous:false},enabled=true,authError=null}={}) {
  const calls=[];const source=await fs.readFile(new URL('../app/api/notifications/'+name+'/route.ts',import.meta.url),'utf8');
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  const exports={};const mocks={
+  '@/lib/same-origin':{sameOriginRequest},
   '@supabase/supabase-js':{createClient:()=>({auth:{getUser:async()=>{calls.push('verify-user');return {data:{user},error:authError};}}})},
   '@/lib/notification-server':{notificationDatabase:()=>({rpc:async(name,args)=>{calls.push({name,args});return {error:null};}}),alertStore:()=>{calls.push('storage');return{};}},
   '@/lib/chat-notify':{notificationConfig:()=>({apiKey:'mock'}),runNotifications:async()=>{calls.push('worker');return {processed:0};}},
