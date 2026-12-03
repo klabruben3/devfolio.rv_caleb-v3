@@ -20,6 +20,10 @@
 # production
 /build
 
+# Only the reviewed public-safe CV belongs in this public directory.
+/public/cv/*
+!/public/cv/Ruben_Caleb_Software_Engineering_CV_Public.pdf
+
 # misc
 .DS_Store
 *.pem
