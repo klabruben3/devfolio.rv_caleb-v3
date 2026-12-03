@@ -10,6 +10,7 @@ import UpdateDetails from "./visitor/UpdateDetails";
 import MyContactDetails from "./visitor/MyContactDetails";
 import { send } from "./actions";
 import { supabase } from "@/lib/supabase/client";
+import EmailReceipt,{receiptRequest} from "./visitor/EmailReceipt";
 
 export default function ChatMessageScreen() {
   const [draft, setDraft] = useState("");
@@ -58,7 +59,7 @@ export default function ChatMessageScreen() {
     requestId.current ||= crypto.randomUUID();
     const result=await send({id:requestId.current,chat_id:chatId||currChatId,from:chatId?'visitor':'admin',sender:chatId?visitorName:'Ruben',text:draft});
     setIsSending(false);
-    if(result.saved){setDraft("");requestId.current=null;if(chatId)await refreshVisitor();else await initialize();}else setSendError('Your message was not confirmed. Your draft is still here; try again.');
+    if(result.saved){setDraft("");requestId.current=null;if(chatId){await refreshVisitor();void receiptRequest('flush').catch(()=>{});}else await initialize();}else setSendError('Your message was not confirmed. Your draft is still here; try again.');
   };
 
   const handleUserDetails = () => {
@@ -109,6 +110,7 @@ export default function ChatMessageScreen() {
 
   return (
     <>
+      {chatId&&<EmailReceipt/>}
       <div
         className="flex-1 overflow-y-auto px-4 pt-4 relative max-h-[250px] min-h-[200px]"
         onMouseEnter={() => setHoveringChat(true)}

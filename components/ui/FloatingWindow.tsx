@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode,useEffect,useRef } from "react";
 
 type FloatingWindowProps = {
   title: string;
@@ -14,17 +14,31 @@ export default function FloatingWindow({
   children,
   onClose,
 }: FloatingWindowProps) {
+  const panel=useRef<HTMLDivElement>(null);
+  const close=useRef(onClose);
+  useEffect(()=>{close.current=onClose},[onClose]);
+  useEffect(()=>{
+    const previous=document.activeElement as HTMLElement|null;
+    const container=panel.current;
+    const controls=()=>Array.from(container?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),a[href],textarea:not(:disabled),[tabindex="0"]')||[]);
+    controls()[0]?.focus();
+    const key=(e:KeyboardEvent)=>{
+      if(e.key==='Escape'){e.preventDefault();close.current();}
+      if(e.key==='Tab'){const items=controls(),first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}
+    };
+    container?.addEventListener('keydown',key);
+    return()=>{container?.removeEventListener('keydown',key);previous?.focus()};
+  },[]);
   return (
-    <div className="fixed bottom-8 right-8 min-w-[400px] z-70 flex items-center justify-center pointer-events-none">
+    <div ref={panel} className="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-8 sm:w-[400px] z-70 flex items-center justify-center pointer-events-none" role="dialog" aria-modal="true" aria-label={title}>
       <div
-        className="pointer-events-auto w-[82%] max-w-[430px]"
+        className="pointer-events-auto w-full max-w-[430px] max-h-[85dvh] overflow-y-auto"
         style={{
           background: "#131310",
           border: "1px solid rgba(240,237,230,.08)",
           borderRadius: "2px",
           boxShadow:
             "0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(233,180,76,.04)",
-          transform: "translate(18px,-18px)",
         }}
       >
         {/* title bar */}
@@ -50,6 +64,7 @@ export default function FloatingWindow({
 
           <button
             onClick={onClose}
+            aria-label={'Close '+title}
             className="transition-opacity hover:opacity-70 cursor-pointer"
           >
             <X size={13} color="#7a7a6a" />
